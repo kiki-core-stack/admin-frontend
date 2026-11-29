@@ -20,7 +20,10 @@ clientsClaim();
 self.addEventListener(
     'message',
     (event) => {
-        switch (event.data?.type) {
+        // Messages come from any client page, so the payload is checked before it is read.
+        const data: unknown = event.data;
+        const type = typeof data === 'object' && data !== null && 'type' in data ? data.type : undefined;
+        switch (type) {
             // Lets the page probe whether a service worker is controlling it.
             case 'PING':
                 event.source?.postMessage({ type: 'PONG' });
