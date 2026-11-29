@@ -31,7 +31,7 @@ export class BaseCrudApi<TRow extends TableRowData, TInput extends object> exten
         return await this.deleteRequest(`/${id}`);
     }
 
-    async get(id: string, params?: any) {
+    async get(id: string, params?: unknown) {
         return await this.getRequest<TRow>(`/${id}`, params);
     }
 

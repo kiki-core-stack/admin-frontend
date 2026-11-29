@@ -19,7 +19,7 @@ import { createApiAxiosInstance } from '@/libs/api/instance';
 import type { ApiRequestResult } from '@/types/api';
 import type { GetListFilter } from '@/types/get-list-query';
 
-const apiInstances = new WeakMap<new (...args: any[]) => any, Map<string, BaseApi>>();
+const apiInstances = new WeakMap<typeof BaseApi, Map<string, BaseApi>>();
 
 export class BaseApi {
     // Protected properties
@@ -36,7 +36,7 @@ export class BaseApi {
     // Static methods
     static use<T extends typeof BaseApi>(this: T, ...args: ConstructorParameters<T>) {
         let cache = apiInstances.get(this);
-        if (!cache) apiInstances.set(this, cache = new Map());
+        if (!cache) apiInstances.set(this, cache = new Map<string, BaseApi>());
         const key = JSON.stringify(args);
         let instance = cache.get(key);
         // @ts-expect-error Ignore this error.
@@ -47,7 +47,7 @@ export class BaseApi {
     // Protected methods
     protected async deleteRequest<T extends object | undefined = undefined>(
         url?: string,
-        params?: any,
+        params?: unknown,
         config?: AxiosRequestConfig,
     ) {
         return await this.request<T>(
@@ -63,7 +63,7 @@ export class BaseApi {
 
     protected async getRequest<T extends object | undefined = undefined>(
         url?: string,
-        params?: any,
+        params?: unknown,
         config?: AxiosRequestConfig,
     ) {
         return await this.request<T>(
@@ -79,7 +79,7 @@ export class BaseApi {
 
     protected async patchRequest<T extends object | undefined = undefined>(
         url?: string,
-        data?: any,
+        data?: unknown,
         config?: AxiosRequestConfig,
     ) {
         return await this.request<T>('patch', url, data, config);
@@ -87,7 +87,7 @@ export class BaseApi {
 
     protected async postRequest<T extends object | undefined = undefined>(
         url?: string,
-        data?: any,
+        data?: unknown,
         config?: AxiosRequestConfig,
     ) {
         return await this.request<T>('post', url, data, config);
@@ -95,7 +95,7 @@ export class BaseApi {
 
     protected async putRequest<T extends object | undefined = undefined>(
         url?: string,
-        data?: any,
+        data?: unknown,
         config?: AxiosRequestConfig,
     ) {
         return await this.request<T>('put', url, data, config);
@@ -104,7 +104,7 @@ export class BaseApi {
     protected async request<
         T extends object | undefined = undefined,
         R extends ApiRequestResult<T> = ApiRequestResult<T>,
-        D = any,
+        D = unknown,
     >(
         method: Method,
         url?: string,
@@ -125,18 +125,18 @@ export class BaseApi {
      * Empty conditions (`undefined`, `''`, empty `$in` / `$nin`, empty `$and` / `$or`) are dropped, and populated refs
      * (such as selector values) are sent as their ids.
      */
-    protected serializeGetListFilter(filter?: GetListFilter<any>) {
+    protected serializeGetListFilter<T>(filter?: GetListFilter<T>) {
         const normalizedFilter = filter && normalizeGetListFilter(filter);
         return normalizedFilter && objectKeys(normalizedFilter).length ? JSON.stringify(normalizedFilter) : undefined;
     }
 }
 
 // Functions
-function normalizeGetListFilter(filter: GetListFilter<any>) {
+function normalizeGetListFilter(filter: UnknownRecord) {
     const serializedFilter: UnknownRecord = {};
     for (const [key, condition] of objectEntries(filter)) {
         if (key === '$and' || key === '$or') {
-            const subFilters = (condition as Array<GetListFilter<any>>)
+            const subFilters = (condition as UnknownRecord[])
                 .map(normalizeGetListFilter)
                 .filter((subFilter) => objectKeys(subFilter).length);
 

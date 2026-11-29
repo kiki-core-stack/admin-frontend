@@ -9,12 +9,13 @@
 import { defaultPlatformConfigs } from '@kcs-project/pack/constants/platform';
 import type { PlatformScope } from '@kcs-project/pack/constants/platform';
 import type { PlatformConfigInputByScope } from '@kcs-project/pack/types/platform';
+import type { UnknownRecord } from 'type-fest';
 
 type AuthPlatformScope = Exclude<PlatformScope, PlatformScope.System>;
 
 // Define props, models and emits
 const props = defineProps<{
-    modelValue: Record<string, any>;
+    modelValue: UnknownRecord;
     scope: AuthPlatformScope;
 }>();
 

@@ -23,7 +23,7 @@ interface Props {
     // Only the boolean field endpoint is used, so APIs without a form (`BaseCrudApi<T, never>`) are accepted too.
     crudApi: Pick<BaseCrudApi<TR, never>, 'setBooleanField'>;
     disabledCondition?: ((row: TR) => boolean | undefined) | boolean;
-    field: ConditionalKeys<TR, boolean> & string;
+    field: Extract<ConditionalKeys<TR, boolean>, string>;
 }
 
 // Define props, models and emits

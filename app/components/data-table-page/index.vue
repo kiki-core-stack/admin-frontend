@@ -172,7 +172,7 @@ import type { GetListFilter } from '@/types/get-list-query';
 type ControlActionBtnFunction = (row: TR) => boolean | undefined;
 
 interface OnSortChangeData {
-    column: any;
+    column: unknown;
     order: null | TableSortOrder;
     prop: null | string;
 }
@@ -195,7 +195,7 @@ interface Props {
     disableRowEditBtnRule?: ControlActionBtnFunction;
     enableSelection?: boolean;
     filter?: GetListFilter<TR>;
-    formRules?: ElFormRules<Record<string, any>>;
+    formRules?: ElFormRules<UnknownRecord>;
     hideActionsColumn?: boolean;
     hideAddDataBtn?: boolean;
     hideCreatedAtColumn?: boolean;

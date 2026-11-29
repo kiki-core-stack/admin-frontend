@@ -26,7 +26,7 @@
 <script lang="ts" setup>
 interface Props {
     items: Array<{
-        action: () => any;
+        action: () => unknown;
         label: string;
     }>;
 }

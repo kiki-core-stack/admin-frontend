@@ -9,6 +9,7 @@
 
 <script lang="ts" setup>
 import { get } from 'es-toolkit/compat';
+import type { UnknownRecord } from 'type-fest';
 
 interface Props {
     dateFormat?: string;
@@ -26,8 +27,8 @@ const props = withDefaults(
 );
 
 // Functions
-function formatDateCell(row: Record<string, any>) {
-    const value = get(row, props.prop);
+function formatDateCell(row: UnknownRecord) {
+    const value = get(row, props.prop) as null | Parameters<typeof formatDate>[0] | undefined;
     if (value === null || value === undefined) return props.emptyText;
     return formatDate(value, props.dateFormat);
 }

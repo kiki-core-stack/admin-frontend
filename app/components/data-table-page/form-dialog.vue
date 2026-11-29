@@ -42,7 +42,10 @@
     setup
 >
 import type { TableRowData } from '@kcs-project/pack/types/data';
-import type { Promisable } from 'type-fest';
+import type {
+    Promisable,
+    UnknownRecord,
+} from 'type-fest';
 
 type OpenPayload =
   | { initialData?: Partial<FD>; mode: 'create' }
@@ -54,7 +57,7 @@ interface Props {
     canUpdate: boolean;
     crudApi: BaseCrudApi<TR, FD>;
     resourceName?: string;
-    rules?: ElFormRules<Record<string, any>>;
+    rules?: ElFormRules<UnknownRecord>;
 }
 
 // Define props, models and emits

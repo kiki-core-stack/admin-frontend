@@ -22,9 +22,10 @@
 <script lang="ts" setup>
 import type { SmsProviderCode } from '@kcs-project/pack/constants/sms';
 import type { SmsProviderConfigInputByCode } from '@kcs-project/pack/types/sms';
+import type { UnknownRecord } from 'type-fest';
 
 // Define props, models and emits
-const props = defineProps<{ modelValue: Record<string, any> }>();
+const props = defineProps<{ modelValue: UnknownRecord }>();
 const emit = defineEmits<{ (e: 'update:modelValue', config: SmsProviderConfigInputByCode[SmsProviderCode.Mitake]): void }>();
 
 // Constants/Refs/Variables

@@ -20,13 +20,13 @@ interface ElMessageBoxConfirmHandlerOptions<T> {
     confirm: (data: T) => Promise<boolean | string>;
     loadingText: string;
     message: ((data: T) => string) | string;
-    onCancel?: (data: T) => Promisable<any>;
-    onFailed?: (data: T, done: () => void, reason?: false | string) => Promisable<any>;
-    onSuccess?: (data: T) => Promisable<any>;
+    onCancel?: (data: T) => Promisable<unknown>;
+    onFailed?: (data: T, done: () => void, reason?: false | string) => Promisable<unknown>;
+    onSuccess?: (data: T) => Promisable<unknown>;
 }
 
 // Functions
-export function createElMessageBoxConfirmHandler<T = any>(options: ElMessageBoxConfirmHandlerOptions<T>) {
+export function createElMessageBoxConfirmHandler<T = unknown>(options: ElMessageBoxConfirmHandlerOptions<T>) {
     return (data: T) => {
         // Canceling or dismissing the box rejects the promise; that is handled in `beforeClose` (`onCancel`).
         ElMessageBox.confirm(

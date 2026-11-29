@@ -1,5 +1,5 @@
-/* eslint-disable eslint-comments/no-unlimited-disable */
-/* eslint-disable */
+/* eslint-disable eslint-comments/no-unlimited-disable -- Generated file. */
+/* eslint-disable -- Generated file. */
 
 export const adminPermissionGroups = [
   'admin',

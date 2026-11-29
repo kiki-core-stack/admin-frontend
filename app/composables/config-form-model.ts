@@ -1,18 +1,21 @@
-function normalizeConfigFormData<T extends Record<string, any>>(defaults: T, value: Record<string, any>): T {
+import type { UnknownRecord } from 'type-fest';
+
+function normalizeConfigFormData<T extends UnknownRecord>(defaults: T, value: UnknownRecord): T {
     const config = cloneDeep(defaults);
     for (const key in config) {
         const incomingValue = value[key];
         if (incomingValue === undefined) continue;
-        config[key] = isPlainObject(config[key]) && isPlainObject(incomingValue)
-            ? normalizeConfigFormData(config[key], incomingValue)
-            : cloneDeep(incomingValue);
+        const currentValue = config[key];
+        config[key] = (isPlainObject(currentValue) && isPlainObject(incomingValue)
+            ? normalizeConfigFormData(currentValue as UnknownRecord, incomingValue as UnknownRecord)
+            : cloneDeep(incomingValue)) as T[typeof key];
     }
 
     return config;
 }
 
-export function useConfigFormModel<T extends Record<string, any>>(
-    props: { modelValue: Record<string, any> },
+export function useConfigFormModel<T extends UnknownRecord>(
+    props: { modelValue: UnknownRecord },
     emit: (event: 'update:modelValue', config: T) => void,
     defaultConfig: T,
 ) {

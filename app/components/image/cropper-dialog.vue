@@ -147,7 +147,7 @@ async function initializeCropper() {
     cropperImage.skewable = false;
     cropperImage.translatable = false;
     selection.precise = true;
-    selection.addEventListener('change', onCropperSelectionChange);
+    useEventListener(selection, 'change', onCropperSelectionChange);
 
     try {
         await cropperImage.$ready();
