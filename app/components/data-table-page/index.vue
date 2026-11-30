@@ -195,7 +195,7 @@ interface Props {
     disableRowEditBtnRule?: ControlActionBtnFunction;
     enableSelection?: boolean;
     filter?: GetListFilter<TR>;
-    formRules?: ElFormRules<UnknownRecord>;
+    formRules?: ElFormRules<string>;
     hideActionsColumn?: boolean;
     hideAddDataBtn?: boolean;
     hideCreatedAtColumn?: boolean;
