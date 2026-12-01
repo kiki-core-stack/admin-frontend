@@ -9,6 +9,7 @@ minimumReleaseAgeExclude:
   - '@kikiutils/stylelint-config' # TODO: remove it
   - '@kikiutils/nuxt' # TODO: remove it
   - '@kikiutils/shared' # TODO: remove it
+  - ws.io-client # TODO: remove it
 
 resolutionMode: highest
 trustLockfile: false
