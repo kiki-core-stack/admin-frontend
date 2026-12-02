@@ -5,7 +5,6 @@
         permission-group="email.provider"
         resource-name="電子郵件服務商"
         title="電子郵件服務商管理"
-        :before-dialog-open="(row) => void (formData.config = cloneDeep(row?.config || {}))"
         :crud-api="EmailProviderApi.use()"
         :disable-row-delete-btn-rule="(row) => !!row.usedAt"
         :form-rules="formRules"
