@@ -6,4 +6,9 @@ export class SmsProviderApi extends BaseCrudApi<SmsProviderData, SmsProviderForm
     constructor() {
         super('/api/admin/sms/provider');
     }
+
+    // Public methods
+    async refreshBalance(row: SmsProviderData) {
+        return await this.postRequest(`/${row.id}/balance/refresh`);
+    }
 }

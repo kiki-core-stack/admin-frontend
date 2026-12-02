@@ -54,6 +54,7 @@ export const adminPermissionKeys = [
   'sms.provider.create',
   'sms.provider.delete',
   'sms.provider.list',
+  'sms.provider.refreshBalance',
   'sms.provider.toggle',
   'sms.provider.update',
   'sms.sendRecord.list',
@@ -88,6 +89,7 @@ export const adminPermissionRequirementMap: Readonly<Partial<Record<AdminPermiss
   'platform.ipAccessPolicy.update': ["admin.account.list","platform.ipAccessPolicy.list"],
   'sms.provider.create': ["sms.provider.list"],
   'sms.provider.delete': ["sms.provider.list"],
+  'sms.provider.refreshBalance': ["sms.provider.list"],
   'sms.provider.toggle': ["sms.provider.list"],
   'sms.provider.update': ["sms.provider.list"],
 };

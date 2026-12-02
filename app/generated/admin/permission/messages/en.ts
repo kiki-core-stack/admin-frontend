@@ -52,6 +52,7 @@ export default {
   'sms.provider.create': "Create",
   'sms.provider.delete': "Delete",
   'sms.provider.list': "View list",
+  'sms.provider.refreshBalance': "Refresh balance",
   'sms.provider.toggle': "Enable or disable",
   'sms.provider.update': "Update",
   'sms.sendRecord': "SMS send records",

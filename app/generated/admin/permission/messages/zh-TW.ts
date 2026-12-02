@@ -52,6 +52,7 @@ export default {
   'sms.provider.create': "建立",
   'sms.provider.delete': "刪除",
   'sms.provider.list': "查看列表",
+  'sms.provider.refreshBalance': "刷新點數",
   'sms.provider.toggle': "啟用／停用",
   'sms.provider.update': "更新",
   'sms.sendRecord': "簡訊發送紀錄",

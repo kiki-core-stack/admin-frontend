@@ -33,6 +33,32 @@
                 prop="priority"
                 sortable="custom"
             />
+            <!-- @vue-generic {SmsProviderData} -->
+            <el-table-column
+                align="center"
+                label="點數"
+            >
+                <template #default="{ row }">
+                    <span
+                        v-if="refreshingBalanceRowIds.has(row.id)"
+                        v-loading="true"
+                        class="inline-block h-10 w-24"
+                        element-loading-text="取得中…"
+                    />
+                    <el-tooltip
+                        v-else-if="dataTablePageRef?.can('refreshBalance')"
+                        content="點擊刷新點數"
+                    >
+                        <el-link
+                            :underline="false"
+                            @click="refreshBalance(row)"
+                        >
+                            {{ row.balance || '點擊取得' }}
+                        </el-link>
+                    </el-tooltip>
+                    <span v-else>{{ row.balance || '—' }}</span>
+                </template>
+            </el-table-column>
             <el-table-datetime-column
                 empty-text="未使用"
                 label="首次使用時間"
@@ -121,6 +147,8 @@ const formData = ref<SmsProviderFormData>({
     priority: 0,
 });
 
+const refreshingBalanceRowIds = ref(new Set<string>());
+
 const formRules: ElFormRules<SmsProviderFormData> = {
     code: [
         createElFormItemRuleWithDefaults(
@@ -133,4 +161,19 @@ const formRules: ElFormRules<SmsProviderFormData> = {
     ],
     name: [createElFormItemRuleWithDefaults('請輸入名稱')],
 };
+
+// Functions
+async function refreshBalance(row: SmsProviderData) {
+    if (refreshingBalanceRowIds.value.has(row.id)) return;
+    refreshingBalanceRowIds.value.add(row.id);
+    try {
+        // Errors are reported by the API interceptor; the previous balance stays on screen.
+        const response = await SmsProviderApi.use().refreshBalance(row);
+        if (!response.data.success) return;
+        ElNotification.success('已更新點數');
+        dataTablePageRef.value?.loadData();
+    } finally {
+        refreshingBalanceRowIds.value.delete(row.id);
+    }
+}
 </script>
