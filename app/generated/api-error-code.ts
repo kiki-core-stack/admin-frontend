@@ -5,6 +5,7 @@ export const apiErrorCodes = [
   'badRequest',
   'challengeExpired',
   'conflict',
+  'duplicateConfig',
   'duplicateKey',
   'forbidden',
   'gatewayTimeout',
