@@ -94,6 +94,7 @@ const model = defineModel<string[]>({ required: true });
 
 // Constants/Refs/Variables
 const { t } = useI18n();
+const adminPermissionKeySet = new Set<string>(adminPermissionKeys);
 const keyToDependentKeysMap = new Map<AdminPermissionKey, AdminPermissionKey[]>();
 for (const [key, requiredKeys] of objectEntries(adminPermissionRequirementMap)) {
     requiredKeys?.forEach((requiredKey) => {
@@ -214,6 +215,15 @@ function setKeys(keys: readonly AdminPermissionKey[], checked: boolean) {
 }
 
 // Watchers
+// Roles may still store keys removed from the catalog, which the backend rejects on save.
+watch(
+    model,
+    (keys) => {
+        if (keys.some((key) => !adminPermissionKeySet.has(key))) model.value = adminPermissionKeys.filter((key) => keys.includes(key));
+    },
+    { immediate: true },
+);
+
 watch(
     searchText,
     (keyword) => {
