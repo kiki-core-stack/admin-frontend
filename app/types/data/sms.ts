@@ -8,7 +8,7 @@ import type {
 export type SmsProviderFormData = SetOptional<
     CrudFormData<
         SetFieldType<SmsProviderData, 'config', UnknownRecord>,
-        'balance' | 'cacheKey' | 'usedAt'
+        'balance' | 'cacheKey'
     >,
     'code'
 >;

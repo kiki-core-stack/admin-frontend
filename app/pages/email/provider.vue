@@ -6,9 +6,21 @@
         resource-name="電子郵件服務商"
         title="電子郵件服務商管理"
         :crud-api="EmailProviderApi.use()"
-        :disable-row-delete-btn-rule="(row) => !!row.usedAt"
+        :filter="processedFilter"
         :form-rules="formRules"
     >
+        <template #toolbar-prepend>
+            <filter-form
+                v-if="dataTablePageRef?.can('list')"
+                v-model="filter"
+                class="pb-1 pl-1"
+                @submit.prevent="dataTablePageRef?.loadData()"
+            >
+                <el-form-item label="僅顯示已啟用">
+                    <el-switch v-model="filter.enabled" />
+                </el-form-item>
+            </filter-form>
+        </template>
         <template #table>
             <el-table-column
                 label="名稱"
@@ -32,11 +44,6 @@
                 label="優先度"
                 prop="priority"
                 sortable="custom"
-            />
-            <el-table-datetime-column
-                empty-text="未使用"
-                label="首次使用時間"
-                prop="usedAt"
             />
             <el-table-column
                 label="建立管理員帳號"
@@ -104,10 +111,12 @@ import { EmailProviderCode } from '@kcs-project/pack/constants/email';
 import type { EmailProviderData } from '@kcs-project/pack/types/data/email';
 
 import type { EmailProviderFormData } from '@/types/data/email';
+import type { GetListFilter } from '@/types/get-list-query';
 
 // Constants/Refs/Variables
 const { t } = useI18n();
 const dataTablePageRef = useTemplateRef('dataTablePageRef');
+const filter = ref({ enabled: true } satisfies GetListFilter<EmailProviderData>);
 const formData = ref<EmailProviderFormData>({
     apiProxyUrl: '',
     code: undefined,
@@ -129,4 +138,7 @@ const formRules: ElFormRules<EmailProviderFormData> = {
     ],
     name: [createElFormItemRuleWithDefaults('請輸入名稱')],
 };
+
+// Computed properties
+const processedFilter = computed(() => ({ enabled: filter.value.enabled || undefined }));
 </script>

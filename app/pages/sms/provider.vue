@@ -6,9 +6,21 @@
         resource-name="簡訊服務商"
         title="簡訊服務商管理"
         :crud-api="SmsProviderApi.use()"
-        :disable-row-delete-btn-rule="(row) => !!row.usedAt"
+        :filter="processedFilter"
         :form-rules="formRules"
     >
+        <template #toolbar-prepend>
+            <filter-form
+                v-if="dataTablePageRef?.can('list')"
+                v-model="filter"
+                class="pb-1 pl-1"
+                @submit.prevent="dataTablePageRef?.loadData()"
+            >
+                <el-form-item label="僅顯示已啟用">
+                    <el-switch v-model="filter.enabled" />
+                </el-form-item>
+            </filter-form>
+        </template>
         <template #table>
             <el-table-column
                 label="名稱"
@@ -59,11 +71,6 @@
                     <span v-else>{{ row.balance || '—' }}</span>
                 </template>
             </el-table-column>
-            <el-table-datetime-column
-                empty-text="未使用"
-                label="首次使用時間"
-                prop="usedAt"
-            />
             <el-table-column
                 label="建立管理員帳號"
                 prop="createdByAdmin.account"
@@ -134,10 +141,12 @@ import { SmsProviderCode } from '@kcs-project/pack/constants/sms';
 import type { SmsProviderData } from '@kcs-project/pack/types/data/sms';
 
 import type { SmsProviderFormData } from '@/types/data/sms';
+import type { GetListFilter } from '@/types/get-list-query';
 
 // Constants/Refs/Variables
 const { t } = useI18n();
 const dataTablePageRef = useTemplateRef('dataTablePageRef');
+const filter = ref({ enabled: true } satisfies GetListFilter<SmsProviderData>);
 const formData = ref<SmsProviderFormData>({
     apiProxyUrl: '',
     code: undefined,
@@ -161,6 +170,9 @@ const formRules: ElFormRules<SmsProviderFormData> = {
     ],
     name: [createElFormItemRuleWithDefaults('請輸入名稱')],
 };
+
+// Computed properties
+const processedFilter = computed(() => ({ enabled: filter.value.enabled || undefined }));
 
 // Functions
 async function refreshBalance(row: SmsProviderData) {
