@@ -1,7 +1,7 @@
-// With browser-language detection on, `/` redirects by Accept-Language. Crawlers and link-preview bots send
-// arbitrary or no Accept-Language, so they would land on varying locales and the default-locale `/` would never
-// be indexed. Treat them, and visitors without the header, as the default locale; hreflang points crawlers to
-// the other locale versions. Visitors sending an unsupported language still get `fallbackLocale`.
+// With browser-language detection on, `/` redirects by Accept-Language.
+// Crawlers and link-preview bots send arbitrary or no Accept-Language, so they would land on varying locales and the default-locale `/` would never be indexed.
+// Treat them, and visitors without the header, as the default locale; hreflang points crawlers to the other locale versions.
+// Visitors sending an unsupported language still get `fallbackLocale`.
 const botUserAgentPattern = new RegExp(
     [
         'bot',
