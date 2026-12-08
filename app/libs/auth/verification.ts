@@ -25,8 +25,7 @@ export async function requestAuthVerification(data: AuthVerificationRequiredErro
     const request = lastRequest.then(async () => await new Promise<string | undefined>((resolve) => {
         const pendingRequest: AuthVerificationRequest = {
             ...data,
-            // Settles once and only clears itself: a late response of a canceled request must not drop the request
-            // that is being asked by then.
+            // Settles once and only clears itself: a late response of a canceled request must not drop the request that is being asked by then.
             resolve: (grant) => {
                 if (pendingAuthVerificationRequest.value !== pendingRequest) return;
                 pendingAuthVerificationRequest.value = undefined;

@@ -21,8 +21,7 @@ export function useAuthQrCodeLogin(onCompleted: () => Promisable<void>) {
         },
     );
 
-    // Whether the backend offers QR code login is only known once a login request was created. The last known answer
-    // is remembered, so the login page does not show the QR code and then drop it on every load while it is disabled.
+    // Whether the backend offers QR code login is only known once a login request was created. The last known answer is remembered, so the login page does not show the QR code and then drop it on every load while it is disabled.
     const isEnabled = useLocalStorage('authQrCodeLoginEnabled', true);
     const polling = useTimeoutPoll(poll, 2000, { immediate: false });
     let abortController: AbortController | undefined;

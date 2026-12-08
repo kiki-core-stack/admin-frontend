@@ -28,8 +28,7 @@ export default defineNuxtConfig({
         },
     },
     modules: ['@kikiutils/nuxt'],
-    // Pack ships TypeScript sources and the i18n locale files import its messages, which Nitro also bundles; its
-    // esbuild transform skips node_modules by default.
+    // Pack ships TypeScript sources and the i18n locale files import its messages, which Nitro also bundles; its esbuild transform skips node_modules by default.
     nitro: { esbuild: { options: { exclude: /node_modules\/(?!(?:\.pnpm\/)?@[\w-]+[+/]pack[/@])/ } } },
     plugins: [
         '@/plugins/load-profile',
@@ -52,9 +51,7 @@ export default defineNuxtConfig({
     },
     vite: {
         optimizeDeps: {
-            // Vite takes a TypeScript dependency with only `export enum` for
-            // CommonJS and rewrites its named imports to a default import that does not
-            // exist (vitejs/vite#17878), so serve it unbundled.
+            // Vite takes a TypeScript dependency with only `export enum` for CommonJS and rewrites its named imports to a default import that does not exist (vitejs/vite#17878), so serve it unbundled.
             exclude: ['@kcs-project/pack/constants/admin'],
             include: [
                 '@kcs-project/pack/constants',
