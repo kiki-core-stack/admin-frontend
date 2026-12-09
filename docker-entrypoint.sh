@@ -1,6 +1,7 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 set -euo pipefail
+shopt -s inherit_errexit
 
 # Copy static files and set permissions
 STATIC_DIR_PATH='/static'
