@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@element-plus/nuxt": "^1.2.1",
-    "@kcs-project/pack": "github:kiki-core-stack/pack#1813c33966492c2325f6373b4016a7eff8530d73",
+    "@kcs-project/pack": "github:kiki-core-stack/pack#b0108656fdea39a1586b1b6fb47e03cb20399472",
     "@kikiutils/nuxt": "^18.0.1",
     "@kikiutils/shared": "^24.5.0",
     "@nuxt/icon": "2.6.5",
@@ -29,7 +29,7 @@
     "bowser": "^2.15.1",
     "cropperjs": "^2.3.1",
     "element-plus": "^2.14.9",
-    "es-toolkit": "^1.53.2",
+    "es-toolkit": "^1.54.0",
     "html5-qrcode": "^2.3.9",
     "nanoid": "^6.0.2",
     "nuxt": "^4.7.1",

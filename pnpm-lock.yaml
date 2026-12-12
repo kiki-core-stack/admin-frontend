@@ -15,8 +15,8 @@ importers:
         specifier: ^1.2.1
         version: 1.2.1(@element-plus/icons-vue@2.3.2(vue@3.5.47(typescript@6.0.3)))(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(element-plus@2.14.9(vue@3.5.47(typescript@6.0.3)))(esbuild@0.28.2)(giget@3.3.1)(jiti@2.7.0)(oxc-parser@0.159.0)(rolldown@1.4.0)(rollup@4.70.2)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))(webpack@5.113.0(cssnano@9.9.0(postcss@8.5.34))(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34))
       '@kcs-project/pack':
-        specifier: github:kiki-core-stack/pack#1813c33966492c2325f6373b4016a7eff8530d73
-        version: '@kiki-core-stack/pack@https://codeload.github.com/kiki-core-stack/pack/tar.gz/1813c33966492c2325f6373b4016a7eff8530d73(5f3f5c9ae3893c595d44a4355f658200)'
+        specifier: github:kiki-core-stack/pack#b0108656fdea39a1586b1b6fb47e03cb20399472
+        version: '@kiki-core-stack/pack@https://codeload.github.com/kiki-core-stack/pack/tar.gz/b0108656fdea39a1586b1b6fb47e03cb20399472(5f3f5c9ae3893c595d44a4355f658200)'
       '@kikiutils/nuxt':
         specifier: ^18.0.1
         version: 18.0.1(0fe62444f18f817aa1c37ca8c281613e)
@@ -54,8 +54,8 @@ importers:
         specifier: ^2.14.9
         version: 2.14.9(vue@3.5.47(typescript@6.0.3))
       es-toolkit:
-        specifier: ^1.53.2
-        version: 1.53.2
+        specifier: ^1.54.0
+        version: 1.54.0
       html5-qrcode:
         specifier: ^2.3.9
         version: 2.3.9
@@ -940,8 +940,8 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
-  '@kiki-core-stack/pack@https://codeload.github.com/kiki-core-stack/pack/tar.gz/1813c33966492c2325f6373b4016a7eff8530d73':
-    resolution: {gitHosted: true, integrity: sha512-rTo6I1oPfpdmBmT5iKMGn9egObP1OpOcAzB7EmAxmwv0hmUMjfhdpd7YFx0LVeJVIHSztejVMKjz8faaJ/XdZg==, tarball: https://codeload.github.com/kiki-core-stack/pack/tar.gz/1813c33966492c2325f6373b4016a7eff8530d73}
+  '@kiki-core-stack/pack@https://codeload.github.com/kiki-core-stack/pack/tar.gz/b0108656fdea39a1586b1b6fb47e03cb20399472':
+    resolution: {gitHosted: true, integrity: sha512-nE8bOshu7yx/2uZ83J7Rv3/40UXQX+S3Kr/9zIBN7kvBJ9QmRFdil88XSEZT/BoCOx7DHHoCzL0stD7giyoEXg==, tarball: https://codeload.github.com/kiki-core-stack/pack/tar.gz/b0108656fdea39a1586b1b6fb47e03cb20399472}
     version: 0.0.0
     engines: {node: '>=26.0.0'}
     peerDependencies:
@@ -3817,8 +3817,8 @@ packages:
     resolution: {integrity: sha512-j6vWzfrGVfyXxge+O0x5sh6cvxAog0a/4Rdd2K36zCMV5eJ+/+tOAngRO8cODMNWbVRdVlmGZQL2YS3yR8bIUA==}
     engines: {node: '>= 0.4'}
 
-  es-toolkit@1.53.2:
-    resolution: {integrity: sha512-iUqZ+NlwH4jUgRmXZUxFBsV/9762TQEa1O4IXLFBmDEjVHScBytKuseX23I0+v9ShZ5MYxEx6WKNzm6IPnex8g==}
+  es-toolkit@1.54.0:
+    resolution: {integrity: sha512-FJGi3boRWj37yPXkjLxSJnz0NZoDrBZbmWFz1EBu4bi57oeiOubUrucPwm4TEF4z5G4RIfD28utqMrXa/evTNQ==}
 
   esbuild@0.28.2:
     resolution: {integrity: sha512-HKVLS8dvII+xoKW9kmqxbRKrnWEXfJJr/FZhhJmiqIB0e053QNYFqOBouTMO/k5sID4MvCiUCvv8b9M4h32wIA==}
@@ -7696,13 +7696,13 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@kiki-core-stack/pack@https://codeload.github.com/kiki-core-stack/pack/tar.gz/1813c33966492c2325f6373b4016a7eff8530d73(5f3f5c9ae3893c595d44a4355f658200)':
+  '@kiki-core-stack/pack@https://codeload.github.com/kiki-core-stack/pack/tar.gz/b0108656fdea39a1586b1b6fb47e03cb20399472(5f3f5c9ae3893c595d44a4355f658200)':
     dependencies:
       '@kikiutils/mongoose': 11.0.0
       '@kikiutils/shared': 24.5.0(date-fns@4.4.0)(decimal.js@10.6.0)(element-plus@2.14.9(vue@3.5.47(typescript@6.0.3)))(file-type@22.3.0(supports-color@10.2.2))(lru-cache@11.6.0)(msgpackr@2.1.4)(vue-router@5.7.0(@vue/compiler-sfc@3.5.47)(esbuild@0.28.2)(rolldown@1.4.0)(rollup@4.70.2)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))(webpack@5.113.0(cssnano@9.9.0(postcss@8.5.34))(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)))(vue@3.5.47(typescript@6.0.3))
       axios: 1.22.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       date-fns: 4.4.0
-      es-toolkit: 1.53.2
+      es-toolkit: 1.54.0
       file-type: 22.3.0(supports-color@10.2.2)
       http-proxy-agent: 9.1.0(supports-color@10.2.2)
       https-proxy-agent: 9.1.0(supports-color@10.2.2)
@@ -7772,7 +7772,7 @@ snapshots:
   '@kikiutils/mongoose@11.0.0':
     dependencies:
       decimal.js: 10.6.0
-      es-toolkit: 1.53.2
+      es-toolkit: 1.54.0
       mongoose: 9.13.4
       mongoose-paginate-v2: 1.9.5(mongoose@9.13.4)
       ts-extras: 3.0.0
@@ -7832,7 +7832,7 @@ snapshots:
 
   '@kikiutils/stylelint-config@0.7.0(postcss-html@2.0.1(postcss@8.5.34))(postcss@8.5.34)(stylelint-config-recommended-scss@18.0.0(postcss@8.5.34)(stylelint@18.2.0))(stylelint-config-recommended@19.1.0(stylelint@18.2.0))(stylelint-order@9.0.0(stylelint@18.2.0))(stylelint@18.2.0)':
     dependencies:
-      es-toolkit: 1.53.2
+      es-toolkit: 1.54.0
       stylelint: 18.2.0
       stylelint-config-clean-order: 10.0.0(stylelint-order@9.0.0(stylelint@18.2.0))(stylelint@18.2.0)
       stylelint-config-html: 2.0.0(postcss-html@2.0.1(postcss@8.5.34))(stylelint@18.2.0)
@@ -10605,7 +10605,7 @@ snapshots:
       has-tostringtag: 1.0.2
       hasown: 2.0.4
 
-  es-toolkit@1.53.2: {}
+  es-toolkit@1.54.0: {}
 
   esbuild@0.28.2:
     optionalDependencies:
