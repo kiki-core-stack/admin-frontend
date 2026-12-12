@@ -3,7 +3,6 @@
 
 export const apiErrorCodes = [
   'badRequest',
-  'cannotDeleteSelf',
   'challengeExpired',
   'conflict',
   'duplicateConfig',

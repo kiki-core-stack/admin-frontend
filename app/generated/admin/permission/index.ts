@@ -22,7 +22,6 @@ export const adminPermissionGroups = [
 
 export const adminPermissionKeys = [
   'admin.account.create',
-  'admin.account.delete',
   'admin.account.list',
   'admin.account.manageSecurity',
   'admin.account.toggle',
@@ -64,7 +63,6 @@ export type AdminPermissionMessages = Readonly<Record<AdminPermissionGroup | Adm
 
 export const adminPermissionRequirementMap: Readonly<Partial<Record<AdminPermissionKey, readonly AdminPermissionKey[]>>> = {
   'admin.account.create': ["admin.account.list","admin.role.list"],
-  'admin.account.delete': ["admin.account.list"],
   'admin.account.manageSecurity': ["admin.account.list"],
   'admin.account.toggle': ["admin.account.list"],
   'admin.account.update': ["admin.account.list","admin.role.list"],

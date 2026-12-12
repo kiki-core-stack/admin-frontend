@@ -5,9 +5,7 @@
         permission-group="admin.account"
         resource-name="管理員"
         title="管理員管理"
-        :confirm-delete-message="(row) => `確定要刪除管理員「${row.account}」嗎？`"
         :crud-api="AdminApi.use()"
-        :disable-row-delete-btn-rule="(row) => row.id === profileState.id"
         :form-rules="formRules"
         @saved="(row) => row?.id === profileState.id && updateProfileState()"
     >

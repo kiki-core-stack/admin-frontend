@@ -7,7 +7,6 @@ export default {
   'admin': "Admins",
   'admin.account': "Admin accounts",
   'admin.account.create': "Create",
-  'admin.account.delete': "Delete",
   'admin.account.list': "View list",
   'admin.account.manageSecurity': "View security events, manage signed-in devices and two-factor authentication",
   'admin.account.toggle': "Enable or disable",
