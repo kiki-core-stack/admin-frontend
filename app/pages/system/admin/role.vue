@@ -6,20 +6,13 @@
         title="管理員身分組管理"
         :crud-api="AdminRoleApi.use()"
         :form-rules="formRules"
+        admin-audit-columns
         @saved="updateProfileState()"
     >
         <template #table>
             <el-table-column
                 label="名稱"
                 prop="name"
-            />
-            <el-table-column
-                label="建立管理員帳號"
-                prop="createdByAdmin.account"
-            />
-            <el-table-column
-                label="編輯管理員帳號"
-                prop="editedByAdmin.account"
             />
         </template>
         <template #form>

@@ -8,6 +8,7 @@
         :crud-api="EmailProviderApi.use()"
         :filter="processedFilter"
         :form-rules="formRules"
+        admin-audit-columns
     >
         <template #toolbar-prepend>
             <filter-form
@@ -44,14 +45,6 @@
                 label="優先度"
                 prop="priority"
                 sortable="custom"
-            />
-            <el-table-column
-                label="建立管理員帳號"
-                prop="createdByAdmin.account"
-            />
-            <el-table-column
-                label="編輯管理員帳號"
-                prop="editedByAdmin.account"
             />
         </template>
         <template #form="{ editingRow }">

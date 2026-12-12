@@ -5,19 +5,12 @@
         resource-name="平台設定"
         title="平台設定"
         :crud-api="PlatformConfigApi.use()"
+        admin-audit-columns
     >
         <template #table>
             <el-table-column
                 label="設定範圍"
                 :formatter="(row: PlatformConfigData) => t(`enums.platform.scope.${row.scope}`)"
-            />
-            <el-table-column
-                label="建立管理員帳號"
-                prop="createdByAdmin.account"
-            />
-            <el-table-column
-                label="編輯管理員帳號"
-                prop="editedByAdmin.account"
             />
         </template>
         <template #form>

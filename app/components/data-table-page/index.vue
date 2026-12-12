@@ -58,6 +58,16 @@
                         :width="selectionColumnWidth"
                     />
                     <slot name="table" />
+                    <el-table-column
+                        v-if="adminAuditColumns === true || adminAuditColumns === 'created'"
+                        label="建立管理員帳號"
+                        prop="createdByAdmin.account"
+                    />
+                    <el-table-column
+                        v-if="adminAuditColumns === true || adminAuditColumns === 'edited'"
+                        label="編輯管理員帳號"
+                        prop="editedByAdmin.account"
+                    />
                     <el-table-datetime-column
                         v-if="!hideTimestampColumns && !hideCreatedAtColumn"
                         label="建立時間"
@@ -179,6 +189,11 @@ interface OnSortChangeData {
 
 interface Props {
     addDataBtnText?: string;
+    /**
+     * Shows the `createdByAdmin`/`editedByAdmin` account columns before the timestamp columns.
+     */
+    // eslint-disable-next-line perfectionist/sort-union-types -- Vue casts a bare attribute to true only when Boolean precedes String.
+    adminAuditColumns?: true | 'created' | 'edited';
     beforeDialogOpen?: (row?: TR) => Promisable<void>;
 
     /**
@@ -217,7 +232,6 @@ interface Props {
      * Display name of the row's resource (e.g. `管理員`), used in the form dialog title and the delete confirmation.
      */
     resourceName?: string;
-
     rowKey?: string;
     selectable?: (row: TR, index: number) => boolean;
     selectionColumnWidth?: number;

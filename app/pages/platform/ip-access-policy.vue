@@ -7,6 +7,7 @@
         title="IP 存取規則管理"
         :crud-api="PlatformIpAccessPolicyApi.use()"
         :form-rules="formRules"
+        admin-audit-columns
     >
         <template #table>
             <el-table-column
@@ -37,14 +38,6 @@
             <el-table-column
                 label="備註"
                 prop="note"
-            />
-            <el-table-column
-                label="建立管理員帳號"
-                prop="createdByAdmin.account"
-            />
-            <el-table-column
-                label="編輯管理員帳號"
-                prop="editedByAdmin.account"
             />
         </template>
         <template #form>

@@ -8,6 +8,7 @@
         :confirm-delete-message="(row) => `確定要刪除電子郵件寄件身分「${t(`enums.email.senderIdentityKey.${row.key}`)}」嗎？`"
         :crud-api="EmailSenderIdentityApi.use()"
         :form-rules="formRules"
+        admin-audit-columns
     >
         <template #table>
             <el-table-column
@@ -25,14 +26,6 @@
                 :crud-api="EmailSenderIdentityApi.use()"
                 :disabled-condition="!dataTablePageRef?.can('toggle')"
                 @status-change="dataTablePageRef?.loadData()"
-            />
-            <el-table-column
-                label="建立管理員帳號"
-                prop="createdByAdmin.account"
-            />
-            <el-table-column
-                label="編輯管理員帳號"
-                prop="editedByAdmin.account"
             />
         </template>
         <template #form>
