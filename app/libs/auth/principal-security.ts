@@ -27,6 +27,10 @@ export class PrincipalSecurityApi extends BaseApi {
         return await this.getRequest<{ list: AuthSessionData[] }>('/session/list');
     }
 
+    async resetPassword(password: string) {
+        return await this.postRequest('/password/reset', { password });
+    }
+
     async resetTwoFactor() {
         return await this.postRequest('/two-factor/reset');
     }

@@ -54,32 +54,33 @@
                 prop="email"
                 type="email"
             />
-            <el-form-input
-                v-model="formData.password"
-                autocomplete="new-password"
-                name="password"
-                prop="password"
-                type="password"
-                :label="`${editingRow ? '修改' : ''}密碼`"
-                :rules="editingRow ? [] : [createElFormItemRuleWithDefaults('請輸入密碼')]"
-            />
-            <el-form-input
-                v-model="formData.confirmPassword"
-                label="確認密碼"
-                name="confirm-password"
-                prop="confirmPassword"
-                type="password"
-                :rules="[
-                    {
-                        message: '請輸入確認密碼',
-                        required: !editingRow || !!formData.password,
-                    },
-                    {
-                        message: '確認密碼與密碼不一致',
-                        validator: (_: unknown, value: string) => value === formData.password,
-                    },
-                ]"
-            />
+            <!-- Passwords of existing accounts are reset from the security dialog. -->
+            <template v-if="!editingRow">
+                <el-form-input
+                    v-model="formData.password"
+                    autocomplete="new-password"
+                    label="密碼"
+                    name="password"
+                    prop="password"
+                    type="password"
+                    :rules="[createElFormItemRuleWithDefaults('請輸入密碼')]"
+                />
+                <el-form-input
+                    v-model="formData.confirmPassword"
+                    autocomplete="new-password"
+                    label="確認密碼"
+                    name="confirm-password"
+                    prop="confirmPassword"
+                    type="password"
+                    :rules="[
+                        createElFormItemRuleWithDefaults('請輸入確認密碼'),
+                        {
+                            message: '確認密碼與密碼不一致',
+                            validator: (_: unknown, value: string) => value === formData.password,
+                        },
+                    ]"
+                />
+            </template>
             <el-form-item
                 label="身分組"
                 prop="roles"
@@ -101,6 +102,7 @@
         <auth-principal-security-dialog
             ref="securityDialogRef"
             api-base-path="/api/admin/admin"
+            @principal-updated="dataTablePageRef?.loadData()"
         />
     </data-table-page>
 </template>

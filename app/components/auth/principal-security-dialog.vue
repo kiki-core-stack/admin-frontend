@@ -42,6 +42,12 @@
             <div class="gap-btns mt-4 flex flex-wrap">
                 <el-button
                     type="danger"
+                    @click="isResetPasswordDialogVisible = true"
+                >
+                    重設密碼
+                </el-button>
+                <el-button
+                    type="danger"
                     @click="confirmResetTwoFactor()"
                 >
                     重設雙重驗證
@@ -141,6 +147,55 @@
                 />
             </div>
         </div>
+        <el-dialog
+            v-model="isResetPasswordDialogVisible"
+            :title="`重設「${principal?.name}」的密碼`"
+            :width="elDialogWidthByWindowSize"
+            align-center
+            append-to-body
+            center
+            @closed="resetPasswordFormRef?.resetFields()"
+        >
+            <el-form
+                ref="resetPasswordFormRef"
+                label-width="auto"
+                :model="resetPasswordFormData"
+                :rules="resetPasswordFormRules"
+                @submit.prevent="resetPassword"
+            >
+                <p class="text-gray mb-4">
+                    重設後此帳號的所有裝置都會被登出。
+                </p>
+                <el-form-input
+                    v-model="resetPasswordFormData.password"
+                    autocomplete="new-password"
+                    label="新密碼"
+                    name="new-password"
+                    prop="password"
+                    type="password"
+                />
+                <el-form-input
+                    v-model="resetPasswordFormData.confirmPassword"
+                    autocomplete="new-password"
+                    label="確認密碼"
+                    name="confirm-password"
+                    prop="confirmPassword"
+                    type="password"
+                />
+                <div class="flex-middle gap-btns">
+                    <el-button @click="isResetPasswordDialogVisible = false">
+                        取消
+                    </el-button>
+                    <el-button
+                        native-type="submit"
+                        type="danger"
+                        :loading="isResettingPassword"
+                    >
+                        重設
+                    </el-button>
+                </div>
+            </el-form>
+        </el-dialog>
     </el-dialog>
 </template>
 
@@ -175,6 +230,12 @@ interface Props {
 
 // Define props, models and emits
 const props = defineProps<Props>();
+const emit = defineEmits<{
+    /**
+     * The account document changed (e.g. its `updatedAt`), so a loaded row is stale.
+     */
+    principalUpdated: [];
+}>();
 
 // Constants/Refs/Variables
 const { t } = useI18n();
@@ -185,9 +246,28 @@ const eventsPage = ref(1);
 const eventsPageSize = 10;
 const isLoading = ref(false);
 const isLoadingEvents = ref(false);
+const isResetPasswordDialogVisible = ref(false);
+const isResettingPassword = ref(false);
 const isVisible = ref(false);
 const overview = ref<AuthSecurityOverviewData>();
 const principal = ref<Principal>();
+const resetPasswordFormData = ref({
+    confirmPassword: '',
+    password: '',
+});
+
+const resetPasswordFormRef = useTemplateRef('resetPasswordFormRef');
+const resetPasswordFormRules: ElFormRules<typeof resetPasswordFormData.value> = {
+    confirmPassword: [
+        createElFormItemRuleWithDefaults('請輸入確認密碼'),
+        {
+            message: '確認密碼與新密碼不一致',
+            validator: (_, value) => value === resetPasswordFormData.value.password,
+        },
+    ],
+    password: [createElFormItemRuleWithDefaults('請輸入新密碼')],
+};
+
 const sessions = ref<AuthSessionData[]>([]);
 
 // Computed properties
@@ -305,6 +385,21 @@ function reset() {
     events.value = [];
     eventsCount.value = 0;
     eventsPage.value = 1;
+}
+
+async function resetPassword() {
+    if (isResettingPassword.value) return;
+    await resetPasswordFormRef.value?.validate(async (valid) => {
+        if (!valid) return;
+        isResettingPassword.value = true;
+        const response = await securityApi.value.resetPassword(resetPasswordFormData.value.password);
+        isResettingPassword.value = false;
+        if (!response.data.success) return showElFormApiFieldErrors(resetPasswordFormRef.value, response.data);
+        isResetPasswordDialogVisible.value = false;
+        ElNotification.success('重設成功');
+        emit('principalUpdated');
+        await loadData();
+    });
 }
 
 // Watchers
