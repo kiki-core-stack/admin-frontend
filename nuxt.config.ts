@@ -19,6 +19,7 @@ export default defineNuxtConfig({
         host: process.env.DEV_SERVER_HOST,
         port: Number(process.env.DEV_SERVER_PORT) || undefined,
     },
+    elementPlus: { cache: false },
     experimental: { typescriptPlugin: true },
     kikiutilsNuxt: {
         autoImportUtils: { '@kikiutils/shared': { elementPlus: true } },
