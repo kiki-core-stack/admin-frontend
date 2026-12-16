@@ -29,7 +29,7 @@
                             v-if="can('list') && showTimeRangeQuickSelector"
                             v-model:end="timeRangeEndAt"
                             v-model:start="timeRangeStartAt"
-                            @select="loadData"
+                            @select="search"
                         />
                         <slot name="toolbar-actions-append" />
                     </div>
@@ -170,6 +170,7 @@
 >
 import type { TableRowData } from '@kcs-project/pack/types/data';
 import type { TableSortOrder } from 'element-plus/es/components/table/src/table/defaults';
+import { cloneDeep } from 'es-toolkit';
 import type {
     Except,
     Promisable,
@@ -273,6 +274,8 @@ const paginationParams = ref({
 
 const pageTitle = pageHeadTabsController.registerCurrentPageHeadTab(props.title);
 const selectedRows = ref<TR[]>([]);
+// What the list shows: paging, reloads and actions on the whole list use the last searched filter, not unsubmitted form values.
+const appliedFilter = shallowRef(cloneDeep(props.filter));
 const sortQueryParam = ref(toSortQueryParam(props.defaultSort));
 const tableData = ref<TR[]>([]);
 const totalTableDataCount = ref(0);
@@ -322,8 +325,9 @@ function defaultConfirmDeleteMessage(row: TR) {
 
 /**
  * Loads the current page; a newer call cancels the pending one, so the latest filter/sort/page always wins.
+ * The filter becomes the applied one only once its rows are shown: a failed load keeps the previous rows.
  */
-async function loadData() {
+async function fetchList(filter: typeof appliedFilter.value) {
     if (!can('list')) return;
     loadDataAbortController?.abort();
     const abortController = loadDataAbortController = new AbortController();
@@ -332,7 +336,7 @@ async function loadData() {
     const response = await props.crudApi.getList(
         {
             ...props.disablePagination || props.hideFooter ? {} : paginationParams.value,
-            filter: props.filter,
+            filter,
             sort: sortQueryParam.value,
         },
         { signal: abortController.signal },
@@ -343,11 +347,16 @@ async function loadData() {
     isLoadingData.value = false;
     hasLoadDataFailed.value = !response.data.success;
     if (response.data.data) {
+        appliedFilter.value = filter;
         tableData.value = response.data.data.list;
         totalTableDataCount.value = response.data.data.count || 0;
     }
 
     autoReloadDataCountdownDropdownBtnRef.value?.start();
+}
+
+async function loadData() {
+    await fetchList(appliedFilter.value);
 }
 
 async function onFormSaved(row: TR | undefined) {
@@ -362,6 +371,10 @@ async function onSortChange(data: OnSortChangeData) {
 
 async function openDialog(payload?: Parameters<NonNullable<typeof dataTablePageFormDialogRef.value>['open']>[0]) {
     await dataTablePageFormDialogRef.value?.open(payload);
+}
+
+async function search() {
+    await fetchList(cloneDeep(props.filter));
 }
 
 function toSortQueryParam(sort?: Except<OnSortChangeData, 'column'>) {
@@ -382,11 +395,13 @@ watch(() => props.title, (nv) => pageTitle.value = nv);
 
 // Exposes
 defineExpose({
+    appliedFilter: readonly(appliedFilter),
     can,
     clearSelection,
     closeDialog,
     loadData,
     openDialog,
+    search,
     selectedRows: readonly(selectedRows),
 });
 </script>

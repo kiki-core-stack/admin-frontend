@@ -15,7 +15,7 @@
                 v-if="dataTablePageRef?.can('list')"
                 v-model="filter"
                 class="pb-1 pl-1"
-                @submit.prevent="dataTablePageRef?.loadData()"
+                @submit.prevent="dataTablePageRef?.search()"
             >
                 <el-form-item label="僅顯示已啟用">
                     <el-switch v-model="filter.enabled" />

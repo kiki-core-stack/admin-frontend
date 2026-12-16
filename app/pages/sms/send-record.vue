@@ -15,7 +15,7 @@
                 v-if="dataTablePageRef?.can('list')"
                 v-model="filter"
                 class="pb-1 pl-1"
-                @submit.prevent="dataTablePageRef?.loadData()"
+                @submit.prevent="dataTablePageRef?.search()"
             >
                 <filter-time-range-fields
                     v-model:end="filter.createdAt.$lt"
