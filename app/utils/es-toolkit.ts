@@ -1,3 +1,4 @@
+// Also for downstream admin frontends: exports unused in KCS stay.
 export {
     cloneDeep,
     escapeRegExp,
