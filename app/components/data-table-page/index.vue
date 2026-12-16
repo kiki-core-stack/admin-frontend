@@ -395,7 +395,7 @@ watch(() => props.title, (nv) => pageTitle.value = nv);
 
 // Exposes
 defineExpose({
-    appliedFilter: readonly(appliedFilter),
+    appliedFilter: computed(() => appliedFilter.value),
     can,
     clearSelection,
     closeDialog,
