@@ -15,8 +15,8 @@ importers:
         specifier: ^1.2.1
         version: 1.2.1(@element-plus/icons-vue@2.3.2(vue@3.5.47(typescript@6.0.3)))(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(element-plus@2.14.9(vue@3.5.47(typescript@6.0.3)))(esbuild@0.28.2)(giget@3.3.2)(jiti@2.7.0)(oxc-parser@0.159.0)(rolldown@1.4.0)(rollup@4.71.0)(vite@8.4.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))(webpack@5.113.0(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35))
       '@kcs-project/pack':
-        specifier: github:kiki-core-stack/pack#d3c9661f594efc92f465e908276812fe37611bc4
-        version: '@kiki-core-stack/pack@https://codeload.github.com/kiki-core-stack/pack/tar.gz/d3c9661f594efc92f465e908276812fe37611bc4(8c6ab36a6970755611770c4cca9850fe)'
+        specifier: github:kiki-core-stack/pack#894b91e5d7a856a170580557d34d3a44ee430056
+        version: '@kiki-core-stack/pack@https://codeload.github.com/kiki-core-stack/pack/tar.gz/894b91e5d7a856a170580557d34d3a44ee430056(8c6ab36a6970755611770c4cca9850fe)'
       '@kikiutils/nuxt':
         specifier: ^18.0.2
         version: 18.0.2(7b8c314ea76e0d6c85df67a4f02ffe40)
@@ -948,8 +948,8 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
-  '@kiki-core-stack/pack@https://codeload.github.com/kiki-core-stack/pack/tar.gz/d3c9661f594efc92f465e908276812fe37611bc4':
-    resolution: {gitHosted: true, integrity: sha512-Ne/x3POnRPbRq8JjO4ihV9EEjc+mFi+0yamEyWShFqfSEsWBVQWBPYmyQd0RlCMACLpPC8aeOgrVCN8f5jmmcw==, tarball: https://codeload.github.com/kiki-core-stack/pack/tar.gz/d3c9661f594efc92f465e908276812fe37611bc4}
+  '@kiki-core-stack/pack@https://codeload.github.com/kiki-core-stack/pack/tar.gz/894b91e5d7a856a170580557d34d3a44ee430056':
+    resolution: {gitHosted: true, integrity: sha512-27IXpqU/p3twA2eM9vSSpimUiZi5X+eOFlzN1Q02zH1HdEPDk4+JgvK9BXnuOzeXvK5W7B8cXHAVJ67wMbSKKA==, tarball: https://codeload.github.com/kiki-core-stack/pack/tar.gz/894b91e5d7a856a170580557d34d3a44ee430056}
     version: 0.0.0
     engines: {node: '>=26.0.0'}
     peerDependencies:
@@ -7708,7 +7708,7 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@kiki-core-stack/pack@https://codeload.github.com/kiki-core-stack/pack/tar.gz/d3c9661f594efc92f465e908276812fe37611bc4(8c6ab36a6970755611770c4cca9850fe)':
+  '@kiki-core-stack/pack@https://codeload.github.com/kiki-core-stack/pack/tar.gz/894b91e5d7a856a170580557d34d3a44ee430056(8c6ab36a6970755611770c4cca9850fe)':
     dependencies:
       '@kikiutils/mongoose': 11.0.0
       '@kikiutils/shared': 25.1.0(date-fns@4.4.0)(decimal.js@10.6.0)(element-plus@2.14.9(vue@3.5.47(typescript@6.0.3)))(file-type@22.3.0(supports-color@10.2.2))(lru-cache@11.6.0)(msgpackr@2.1.4)(vue-router@5.7.1(@vue/compiler-sfc@3.5.47)(esbuild@0.28.2)(rolldown@1.4.0)(rollup@4.71.0)(vite@8.4.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))(webpack@5.113.0(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)))(vue@3.5.47(typescript@6.0.3))
