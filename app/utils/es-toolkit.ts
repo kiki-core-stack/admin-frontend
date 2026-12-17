@@ -1,10 +1,16 @@
-// Also for downstream admin frontends: exports unused in KCS stay.
 export {
+    /** @public */
     cloneDeep,
+    /** @public */
     escapeRegExp,
+    /** @public */
     isEqual,
+    /** @public */
     isPlainObject,
+    /** @public */
     merge,
+    /** @public */
     omit,
+    /** @public */
     pick,
 } from 'es-toolkit';

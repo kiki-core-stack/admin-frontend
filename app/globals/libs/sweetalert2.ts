@@ -7,9 +7,10 @@ const customSweetAlert = swal.mixin({
     padding: '1rem',
 });
 
-// Unused in KCS; downstream admin frontends use it.
+/** @public */
 export const closeAlert = customSweetAlert.close;
 
+/** @public */
 export function showErrorAlert(title: string, options?: SweetAlertOptions) {
     void customSweetAlert.fire({
         ...options,
@@ -22,6 +23,7 @@ export function showErrorAlert(title: string, options?: SweetAlertOptions) {
     });
 }
 
+/** @public */
 export function showLoadingAlert(title: string = '載入中...', options?: SweetAlertOptions) {
     void customSweetAlert.fire({
         ...options,
@@ -36,6 +38,7 @@ export function showLoadingAlert(title: string = '載入中...', options?: Sweet
     });
 }
 
+/** @public */
 export function showSuccessAlert(title: string, options?: SweetAlertOptions) {
     void customSweetAlert.fire({
         ...options,

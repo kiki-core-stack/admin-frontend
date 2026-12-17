@@ -4,7 +4,6 @@ import {
 } from '@/constants/auth';
 import { stashQrCodeLoginTokenFromLocation } from '@/libs/auth/qr-code-login';
 
-// Unused in KCS; downstream admin frontends use it.
 const noLoginRequiredPathPrefixes = new Set([]);
 
 export default defineNuxtPlugin(() => {
