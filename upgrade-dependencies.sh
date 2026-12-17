@@ -10,7 +10,7 @@ cd "${SCRIPT_DIR}"
 export PNPM_CONFIG_REGISTRY
 
 rm -rf ./.nuxt
-[[ " $@ " =~ ' -c ' ]] && rm -rf ./node_modules ./pnpm-lock.yaml
+[[ " $* " =~ ' -c ' ]] && rm -rf ./node_modules ./pnpm-lock.yaml
 
 pnpm upgrade -L
 pnpm run postinstall
