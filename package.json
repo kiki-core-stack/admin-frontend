@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@element-plus/nuxt": "^1.2.1",
-    "@kcs-project/pack": "github:kiki-core-stack/pack#a27f572eeee8a4294505f3ac0fc7080a15fcfd40",
+    "@kcs-project/pack": "github:kiki-core-stack/pack#80266e605daccfb3c90a4f8fc94fda4b610701b9",
     "@kikiutils/nuxt": "^18.0.3",
     "@kikiutils/shared": "^25.2.0",
     "@nuxt/icon": "2.6.5",
