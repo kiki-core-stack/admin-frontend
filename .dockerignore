@@ -81,7 +81,7 @@ web_modules/
 .env.development
 .env.production
 
-# Production configuration comes from the container environment
+# The static build reads no env file; .env.development.local is for the dev server only.
 .env*
 
 # parcel-bundler cache (https://parceljs.org/)
@@ -201,7 +201,6 @@ Dockerfile
 
 # Other
 .vscode/
-docs/
 fetch-and-merge.sh
 install-dependencies.sh
 LICENSE
