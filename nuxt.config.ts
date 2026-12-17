@@ -19,6 +19,7 @@ export default defineNuxtConfig({
         host: process.env.DEV_SERVER_HOST,
         port: Number(process.env.DEV_SERVER_PORT) || undefined,
     },
+    // Element Plus's dev cache drops its auto-import type declarations.
     elementPlus: { cache: false },
     experimental: { typescriptPlugin: true },
     kikiutilsNuxt: {

@@ -4,6 +4,7 @@ import {
 } from '@/constants/auth';
 import { stashQrCodeLoginTokenFromLocation } from '@/libs/auth/qr-code-login';
 
+// Unused in KCS; downstream admin frontends use it.
 const noLoginRequiredPathPrefixes = new Set([]);
 
 export default defineNuxtPlugin(() => {
@@ -18,7 +19,6 @@ export default defineNuxtPlugin(() => {
     if (!profile.id) {
         if (!isLoginPage) assignUrlWithRedirectParamFromCurrentLocation(loginPagePath);
     } else if (profile.restricted) {
-        // A restricted session may only set up two-factor authentication.
         if (!isSecondFactorSetupPage) assignUrlWithRedirectParamFromCurrentLocation(secondFactorSetupPagePath);
     } else if (isLoginPage || isSecondFactorSetupPage) {
         globalThis.location.assign(normalizeRedirectPath(route.query.redirect));

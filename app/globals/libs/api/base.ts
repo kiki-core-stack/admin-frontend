@@ -39,7 +39,7 @@ export class BaseApi {
         if (!cache) apiInstances.set(this, cache = new Map<string, BaseApi>());
         const key = JSON.stringify(args);
         let instance = cache.get(key);
-        // @ts-expect-error Ignore this error.
+        // @ts-expect-error ConstructorParameters<T> of a generic subclass does not match BaseApi's own constructor.
         if (!instance) cache.set(key, instance = new this(...args));
         return instance as InstanceType<T>;
     }
