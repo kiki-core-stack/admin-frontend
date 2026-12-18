@@ -28,6 +28,7 @@ skills:
 
 overrides:
   typescript: ^6.0.3
+  unimport: 7.0.3 # TODO: unpin after unjs/unimport#602 is fixed
 
 allowBuilds:
   '@parcel/watcher': true
