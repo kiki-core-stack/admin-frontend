@@ -1,4 +1,7 @@
-import { hasPermission as hasPrincipalPermission } from '@kcs-project/pack/libs/permission';
+import {
+    hasAllPermissions,
+    hasPermission as hasPrincipalPermission,
+} from '@kcs-project/pack/libs/permission';
 import type { Arrayable } from 'type-fest';
 
 import { adminPermissionKeys } from '@/generated/admin/permission';
@@ -17,6 +20,13 @@ export function hasPermission(required: Arrayable<'ignore' | AdminPermissionRequ
     const patterns = [required].flat();
     if (patterns.includes('ignore')) return true;
     return hasPrincipalPermission(useProfileState().value.permission, patterns);
+}
+
+/**
+ * The backend requires this to grant the keys or to manage a role or admin that has them.
+ */
+export function holdsAllPermissions(keys: readonly string[]) {
+    return hasAllPermissions(useProfileState().value.permission, keys);
 }
 
 export function isAdminPermissionKey(value: string): value is AdminPermissionKey {

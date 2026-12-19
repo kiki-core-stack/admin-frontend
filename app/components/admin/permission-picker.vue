@@ -9,10 +9,10 @@
             />
             <span class="text-sm">已選 {{ selectedKeySet.size }} / {{ adminPermissionKeys.length }}</span>
             <el-button-group>
-                <el-button @click="setKeys(adminPermissionKeys, true)">
+                <el-button @click="setKeys(visibleKeys, true)">
                     全選
                 </el-button>
-                <el-button @click="setKeys(adminPermissionKeys, false)">
+                <el-button @click="setKeys(visibleKeys, false)">
                     清空
                 </el-button>
             </el-button-group>
@@ -27,6 +27,7 @@
                     <div class="flex w-full items-center gap-2 pr-2">
                         <el-checkbox
                             v-bind="getCheckState(section.keys)"
+                            :disabled="!getGrantableKeys(section.keys).length"
                             @change="(checked) => setKeys(section.keys, !!checked)"
                             @click.stop
                         />
@@ -42,12 +43,14 @@
                     <el-checkbox
                         class="min-w-40 font-bold"
                         v-bind="getCheckState(row.keys)"
+                        :disabled="!getGrantableKeys(row.keys).length"
                         :label="row.label"
                         @change="(checked) => setKeys(row.keys, !!checked)"
                     />
                     <el-checkbox
                         v-for="key in row.keys"
                         :key="key"
+                        :disabled="!grantableKeySet.has(key)"
                         :label="t(`permissions.admin['${key}']`)"
                         :model-value="selectedKeySet.has(key)"
                         @change="(checked) => setKeys([key], !!checked)"
@@ -154,6 +157,7 @@ const sections = computed(() => {
     return [...groupToSectionMap.values()];
 });
 
+const grantableKeySet = computed(() => new Set(adminPermissionKeys.filter((key) => holdsAllPermissions([key]))));
 const selectedKeySet = computed(() => new Set(model.value));
 const visibleSections = computed(() => {
     const keyword = searchText.value.trim().toLowerCase();
@@ -170,6 +174,7 @@ const visibleSections = computed(() => {
             ? [
                 {
                     ...section,
+                    keys: rows.flatMap((row) => row.keys),
                     rows,
                 },
             ]
@@ -177,17 +182,27 @@ const visibleSections = computed(() => {
     });
 });
 
+const visibleKeys = computed(() => visibleSections.value.flatMap((section) => section.keys));
+
 // Functions
 function countSelected(keys: readonly AdminPermissionKey[]) {
     return keys.filter((key) => selectedKeySet.value.has(key)).length;
 }
 
+/**
+ * Counts only grantable keys, so a group with keys the current admin lacks can still read as checked and be unchecked.
+ */
 function getCheckState(keys: readonly AdminPermissionKey[]) {
-    const selectedCount = countSelected(keys);
+    const grantableKeys = getGrantableKeys(keys);
+    const selectedCount = countSelected(grantableKeys);
     return {
-        indeterminate: selectedCount > 0 && selectedCount < keys.length,
-        modelValue: selectedCount === keys.length,
+        indeterminate: selectedCount > 0 && selectedCount < grantableKeys.length,
+        modelValue: selectedCount > 0 && selectedCount === grantableKeys.length,
     };
+}
+
+function getGrantableKeys(keys: readonly AdminPermissionKey[]) {
+    return keys.filter((key) => grantableKeySet.value.has(key));
 }
 
 function getParentPath(path: string) {
@@ -200,7 +215,7 @@ function getParentPath(path: string) {
  */
 function setKeys(keys: readonly AdminPermissionKey[], checked: boolean) {
     const keySet = new Set<string>(model.value);
-    for (const key of keys) {
+    for (const key of getGrantableKeys(keys)) {
         if (checked) {
             keySet.add(key);
             adminPermissionRequirementMap[key]?.forEach((requiredKey) => keySet.add(requiredKey));

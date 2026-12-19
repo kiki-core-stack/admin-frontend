@@ -10,6 +10,7 @@
         <el-option
             v-for="item in items"
             :key="item.id"
+            :disabled="!holdsAllPermissions(item.permissions)"
             :label="item.name"
             :value="item"
         />
@@ -34,7 +35,10 @@ const items = ref<AdminRoleData[]>([]);
 async function loadData(query: string) {
     isLoadingData.value = true;
     const response = await AdminRoleApi.use().getList({
-        fields: ['name'],
+        fields: [
+            'name',
+            'permissions',
+        ],
         filter: { name: { $contains: query } },
         limit: 100,
     });

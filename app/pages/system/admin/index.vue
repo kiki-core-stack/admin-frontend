@@ -7,6 +7,7 @@
         title="管理員管理"
         :crud-api="AdminApi.use()"
         :form-rules="formRules"
+        :hide-row-edit-btn-rule="(row) => !isManageable(row)"
         @saved="(row) => row?.id === profileState.id && updateProfileState()"
     >
         <template #table>
@@ -23,13 +24,13 @@
                 label="啟用"
                 :confirm-message="(row) => `是否切換 ${row.account} 的啟用狀態？`"
                 :crud-api="AdminApi.use()"
-                :disabled-condition="(row) => !dataTablePageRef?.can('toggle') || row.id === profileState.id"
+                :disabled-condition="(row) => !dataTablePageRef?.can('toggle') || row.id === profileState.id || !isManageable(row)"
                 @status-change="dataTablePageRef?.loadData()"
             />
         </template>
         <template #action-btns-append="{ row }">
             <el-action-btn
-                v-if="dataTablePageRef?.can('manageSecurity')"
+                v-if="dataTablePageRef?.can('manageSecurity') && isManageable(row)"
                 @click="securityDialogRef?.open({
                     id: row.id,
                     name: row.account,
@@ -106,6 +107,8 @@
 </template>
 
 <script lang="ts" setup>
+import type { AdminData } from '@kcs-project/pack/types/data/admin';
+
 import type { AdminFormData } from '@/types/data/admin';
 
 // Constants/Refs/Variables
@@ -122,4 +125,9 @@ const formData = ref<AdminFormData>({
 const formRules: ElFormRules<AdminFormData> = { account: [createElFormItemRuleWithDefaults('請輸入帳號')] };
 const securityDialogRef = useTemplateRef('securityDialogRef');
 const profileState = useProfileState();
+
+// Functions
+function isManageable(row: AdminData) {
+    return holdsAllPermissions(row.roles.flatMap((role) => role.permissions ?? []));
+}
 </script>

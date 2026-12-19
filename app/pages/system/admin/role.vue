@@ -6,6 +6,8 @@
         title="管理員身分組管理"
         :crud-api="AdminRoleApi.use()"
         :form-rules="formRules"
+        :hide-row-delete-btn-rule="(row) => !holdsAllPermissions(row.permissions)"
+        :hide-row-edit-btn-rule="(row) => !holdsAllPermissions(row.permissions)"
         admin-audit-columns
         @saved="updateProfileState()"
     >
