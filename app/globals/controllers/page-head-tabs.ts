@@ -35,6 +35,19 @@ export const pageHeadTabsController = new class {
     }
 
     // Public methods
+    add(path: string, title: string) {
+        path = this.#normalizePath(path);
+        if (this.#state.value.tabs.some((tab) => tab.path === path)) return;
+        const titleRef = this.#state.value.titles[path] ||= ref(title);
+        titleRef.value = title;
+        this.#state.value.tabs.push(shallowReactive({
+            path,
+            title: titleRef,
+        }));
+
+        this.save();
+    }
+
     close(index: number) {
         this.#state.value.tabs.splice(index, 1);
         this.#afterClose(index);
@@ -71,14 +84,7 @@ export const pageHeadTabsController = new class {
         useHead({ title: titleRef });
         if (!this.#registeredPaths.has(path)) {
             this.#registeredPaths.add(path);
-            onActivated(() => {
-                if (!this.#state.value.tabs.some((tab) => tab.path === path)) {
-                    this.#state.value.tabs.push(shallowReactive({
-                        path,
-                        title: titleRef,
-                    }));
-                }
-            });
+            onActivated(() => this.add(path, titleRef.value));
 
             onScopeDispose(() => this.#registeredPaths.delete(path));
             watch(() => titleRef.value, () => this.save());
