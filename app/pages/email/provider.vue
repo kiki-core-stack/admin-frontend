@@ -6,21 +6,15 @@
         resource-name="電子郵件服務商"
         title="電子郵件服務商管理"
         :crud-api="EmailProviderApi.use()"
-        :filter="processedFilter"
+        :default-filter="defaultFilter"
         :form-rules="formRules"
+        :to-request-filter="(filter) => ({ enabled: filter.enabled || undefined })"
         admin-audit-columns
     >
-        <template #toolbar-prepend>
-            <filter-form
-                v-if="dataTablePageRef?.can('list')"
-                v-model="filter"
-                class="pb-1 pl-1"
-                @submit.prevent="dataTablePageRef?.search()"
-            >
-                <el-form-item label="僅顯示已啟用">
-                    <el-switch v-model="filter.enabled" />
-                </el-form-item>
-            </filter-form>
+        <template #filter="{ filter }">
+            <el-form-item label="僅顯示已啟用">
+                <el-switch v-model="filter.enabled" />
+            </el-form-item>
         </template>
         <template #table>
             <el-table-column
@@ -38,7 +32,7 @@
                 :confirm-message="(row) => `是否切換電子郵件服務商 ${row.name} 的啟用狀態？`"
                 :crud-api="EmailProviderApi.use()"
                 :disabled-condition="!dataTablePageRef?.can('toggle')"
-                @status-change="dataTablePageRef?.loadData()"
+                @status-change="dataTablePageRef?.reload()"
             />
             <el-table-column
                 align="center"
@@ -109,7 +103,7 @@ import type { GetListFilter } from '@/types/get-list-query';
 // Constants/Refs/Variables
 const { t } = useI18n();
 const dataTablePageRef = useTemplateRef('dataTablePageRef');
-const filter = ref({ enabled: true } satisfies GetListFilter<EmailProviderData>);
+const defaultFilter = { enabled: true } satisfies GetListFilter<EmailProviderData>;
 const formData = ref<EmailProviderFormData>({
     apiProxyUrl: '',
     code: undefined,
@@ -131,7 +125,4 @@ const formRules: ElFormRules<EmailProviderFormData> = {
     ],
     name: [createElFormItemRuleWithDefaults('請輸入名稱')],
 };
-
-// Computed properties
-const processedFilter = computed(() => ({ enabled: filter.value.enabled || undefined }));
 </script>

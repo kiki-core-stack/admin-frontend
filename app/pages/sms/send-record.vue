@@ -1,27 +1,17 @@
 <template>
     <data-table-page
-        ref="dataTablePageRef"
-        v-model:time-range-end="filter.createdAt.$lt"
-        v-model:time-range-start="filter.createdAt.$gte"
         permission-group="sms.sendRecord"
+        time-range-quick-selector-field="createdAt"
         title="簡訊發送紀錄"
         :crud-api="SmsSendRecordApi.use()"
-        :filter="filter"
+        :default-filter="defaultFilter"
         hide-actions-column
-        show-time-range-quick-selector
     >
-        <template #toolbar-prepend>
-            <filter-form
-                v-if="dataTablePageRef?.can('list')"
-                v-model="filter"
-                class="pb-1 pl-1"
-                @submit.prevent="dataTablePageRef?.search()"
-            >
-                <filter-time-range-fields
-                    v-model:end="filter.createdAt.$lt"
-                    v-model:start="filter.createdAt.$gte"
-                />
-            </filter-form>
+        <template #filter="{ filter }">
+            <filter-time-range-fields
+                v-model:end="filter.createdAt.$lt"
+                v-model:start="filter.createdAt.$gte"
+            />
         </template>
         <template #table>
             <el-table-column
@@ -60,11 +50,10 @@ import type { GetListFilter } from '@/types/get-list-query';
 
 // Constants/Refs/Variables
 const { t } = useI18n();
-const dataTablePageRef = useTemplateRef('dataTablePageRef');
-const filter = ref({
+const defaultFilter = {
     createdAt: {
         $gte: getStartOfDayFromToday(),
         $lt: getStartOfDayFromToday(1),
     },
-} satisfies GetListFilter<SmsSendRecordData>);
+} satisfies GetListFilter<SmsSendRecordData>;
 </script>

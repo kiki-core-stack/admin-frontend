@@ -1,33 +1,24 @@
 <template>
     <data-table-page
-        ref="dataTablePageRef"
-        v-model:time-range-end="filter.createdAt.$lt"
-        v-model:time-range-start="filter.createdAt.$gte"
         permission-group="ignore"
+        time-range-quick-selector-field="createdAt"
         title="安全性紀錄"
         :crud-api="ProfileSecurityEventApi.use()"
-        :filter="filter"
+        :default-filter="defaultFilter"
         hide-actions-column
         hide-updated-at-column
-        show-time-range-quick-selector
     >
-        <template #toolbar-prepend>
-            <filter-form
-                v-model="filter"
-                class="pb-1 pl-1"
-                @submit.prevent="dataTablePageRef?.search()"
-            >
-                <filter-time-range-fields
-                    v-model:end="filter.createdAt.$lt"
-                    v-model:start="filter.createdAt.$gte"
+        <template #filter="{ filter }">
+            <filter-time-range-fields
+                v-model:end="filter.createdAt.$lt"
+                v-model:start="filter.createdAt.$gte"
+            />
+            <el-form-item label="類型">
+                <selector-auth-event-type
+                    v-model="filter.type.$in"
+                    multiple
                 />
-                <el-form-item label="類型">
-                    <selector-auth-event-type
-                        v-model="filter.type.$in"
-                        multiple
-                    />
-                </el-form-item>
-            </filter-form>
+            </el-form-item>
         </template>
         <template #table>
             <el-table-column
@@ -61,14 +52,13 @@ import type { GetListFilter } from '@/types/get-list-query';
 
 // Constants/Refs/Variables
 const { t } = useI18n();
-const dataTablePageRef = useTemplateRef('dataTablePageRef');
-const filter = ref({
+const defaultFilter = {
     createdAt: {
         $gte: getStartOfDayFromToday(-6),
         $lt: getStartOfDayFromToday(1),
     },
     type: { $in: [] as AuthEventType[] },
-} satisfies GetListFilter<AuthEventData>);
+} satisfies GetListFilter<AuthEventData>;
 
 // Functions
 function formatType(row: AuthEventData) {

@@ -25,7 +25,7 @@
                 :confirm-message="(row) => `是否切換寄件身分為 ${t(`enums.email.senderIdentityKey.${row.key}`)} 的啟用狀態？`"
                 :crud-api="EmailSenderIdentityApi.use()"
                 :disabled-condition="!dataTablePageRef?.can('toggle')"
-                @status-change="dataTablePageRef?.loadData()"
+                @status-change="dataTablePageRef?.reload()"
             />
         </template>
         <template #form>

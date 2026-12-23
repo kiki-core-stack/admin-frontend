@@ -1,41 +1,31 @@
 <template>
     <data-table-page
-        ref="dataTablePageRef"
-        v-model:time-range-end="filter.createdAt.$lt"
-        v-model:time-range-start="filter.createdAt.$gte"
         permission-group="admin.log"
+        time-range-quick-selector-field="createdAt"
         title="管理員日誌"
         :crud-api="AdminLogApi.use()"
-        :filter="filter"
+        :default-filter="defaultFilter"
         hide-actions-column
         hide-updated-at-column
-        show-time-range-quick-selector
     >
-        <template #toolbar-prepend>
-            <filter-form
-                v-if="dataTablePageRef?.can('list')"
-                v-model="filter"
-                class="pb-1 pl-1"
-                @submit.prevent="dataTablePageRef?.search()"
-            >
-                <filter-time-range-fields
-                    v-model:end="filter.createdAt.$lt"
-                    v-model:start="filter.createdAt.$gte"
+        <template #filter="{ filter }">
+            <filter-time-range-fields
+                v-model:end="filter.createdAt.$lt"
+                v-model:start="filter.createdAt.$gte"
+            />
+            <el-form-item label="管理員">
+                <selector-admin
+                    v-model="filter.admin.$in"
+                    value-key="id"
+                    multiple
                 />
-                <el-form-item label="管理員">
-                    <selector-admin
-                        v-model="filter.admin.$in"
-                        value-key="id"
-                        multiple
-                    />
-                </el-form-item>
-                <el-form-item label="類型">
-                    <selector-admin-log-type
-                        v-model="filter.type.$in"
-                        multiple
-                    />
-                </el-form-item>
-            </filter-form>
+            </el-form-item>
+            <el-form-item label="類型">
+                <selector-admin-log-type
+                    v-model="filter.type.$in"
+                    multiple
+                />
+            </el-form-item>
         </template>
         <template #table>
             <el-table-column
@@ -73,13 +63,12 @@ import type { GetListFilter } from '@/types/get-list-query';
 
 // Constants/Refs/Variables
 const { t } = useI18n();
-const dataTablePageRef = useTemplateRef('dataTablePageRef');
-const filter = ref({
+const defaultFilter = {
     admin: { $in: [] as AdminData[] },
     createdAt: {
         $gte: getStartOfDayFromToday(),
         $lt: getStartOfDayFromToday(1),
     },
     type: { $in: [] as AdminLogType[] },
-} satisfies GetListFilter<AdminLogData>);
+} satisfies GetListFilter<AdminLogData>;
 </script>

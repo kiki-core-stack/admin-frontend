@@ -33,7 +33,7 @@
                 :confirm-message="(row) => `是否切換 IP 存取規則 ${row.name} 的啟用狀態？`"
                 :crud-api="PlatformIpAccessPolicyApi.use()"
                 :disabled-condition="!dataTablePageRef?.can('toggle')"
-                @status-change="dataTablePageRef?.loadData()"
+                @status-change="dataTablePageRef?.reload()"
             />
             <el-table-column
                 label="備註"

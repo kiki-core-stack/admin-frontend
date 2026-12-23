@@ -63,7 +63,7 @@ const confirmLogoutOtherSessions = createElMessageBoxConfirmHandler({
     message: '確定要登出其他所有裝置嗎？目前的裝置會保持登入。',
     onSuccess: async () => {
         ElNotification.success('登出成功');
-        await dataTablePageRef.value?.loadData();
+        await dataTablePageRef.value?.reload();
     },
 });
 

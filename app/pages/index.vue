@@ -17,7 +17,6 @@
             class="lt-md:p-3 h-full overflow-auto p-4"
         >
             <filter-form
-                v-model="filter"
                 class="dark:bg-dark lt-md:p-3 rounded-[10px] bg-white p-4"
                 @submit.prevent="loadData"
             >

@@ -25,7 +25,7 @@
                 :confirm-message="(row) => `是否切換 ${row.account} 的啟用狀態？`"
                 :crud-api="AdminApi.use()"
                 :disabled-condition="(row) => !dataTablePageRef?.can('toggle') || row.id === profileState.id || !isManageable(row)"
-                @status-change="dataTablePageRef?.loadData()"
+                @status-change="dataTablePageRef?.reload()"
             />
         </template>
         <template #action-btns-append="{ row }">
@@ -101,7 +101,7 @@
         <auth-principal-security-dialog
             ref="securityDialogRef"
             api-base-path="/api/admin/admin"
-            @principal-updated="dataTablePageRef?.loadData()"
+            @principal-updated="dataTablePageRef?.reload()"
         />
     </data-table-page>
 </template>

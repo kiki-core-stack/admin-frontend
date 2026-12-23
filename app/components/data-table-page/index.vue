@@ -1,6 +1,6 @@
 <template>
     <div
-        v-loading="isLoadingData"
+        v-loading="!!pendingRequest"
         class="h-full"
     >
         <div
@@ -10,7 +10,16 @@
             <div class="dark:bg-dark lt-md:p-2 relative rounded-[10px] bg-white p-4">
                 <slot name="before-toolbar" />
                 <div class="b b-b-0 el-bg-and-border rounded-t-1 p-1">
-                    <slot name="toolbar-prepend" />
+                    <filter-form
+                        v-if="$slots.filter && can('list')"
+                        class="pb-1 pl-1"
+                        @submit.prevent="search()"
+                    >
+                        <slot
+                            name="filter"
+                            :filter="draftFilter"
+                        />
+                    </filter-form>
                     <div class="gap-btns flex flex-wrap">
                         <slot name="toolbar-actions-prepend" />
                         <el-button
@@ -23,13 +32,13 @@
                             v-if="can('list')"
                             ref="autoReloadDataCountdownDropdownBtnRef"
                             text="刷新"
-                            @trigger="loadData"
+                            @trigger="reload"
                         />
                         <time-range-quick-selector
-                            v-if="can('list') && showTimeRangeQuickSelector"
-                            v-model:end="timeRangeEndAt"
-                            v-model:start="timeRangeStartAt"
-                            @select="search"
+                            v-if="can('list') && draftTimeRange"
+                            v-model:end="draftTimeRange.$lt"
+                            v-model:start="draftTimeRange.$gte"
+                            @select="search()"
                         />
                         <slot name="toolbar-actions-append" />
                     </div>
@@ -131,7 +140,7 @@
                         ]"
                         :pager-count="5"
                         :total="totalTableDataCount"
-                        @change="loadData"
+                        @change="reload"
                     />
                 </div>
                 <!-- @vue-generic {TR, FD} -->
@@ -164,7 +173,8 @@
     lang="ts"
     generic="
         TR extends TableRowData,
-        FD extends object = never
+        FD extends object = never,
+        FL extends GetListFilter<TR> = GetListFilter<TR>
     "
     setup
 >
@@ -172,6 +182,7 @@ import type { TableRowData } from '@kcs-project/pack/types/data';
 import type { TableSortOrder } from 'element-plus/es/components/table/src/table/defaults';
 import { cloneDeep } from 'es-toolkit';
 import type {
+    ConditionalKeys,
     Except,
     Promisable,
     UnknownRecord,
@@ -203,6 +214,7 @@ interface Props {
      */
     confirmDeleteMessage?: ((row: TR) => string) | string;
     crudApi: BaseCrudApi<TR, NoInfer<FD>>;
+    defaultFilter?: FL;
     defaultPaginationLimit?: number;
     defaultSort?: Except<OnSortChangeData, 'column'>;
     deleteBtnText?: string;
@@ -210,7 +222,6 @@ interface Props {
     disableRowDeleteBtnRule?: ControlActionBtnFunction;
     disableRowEditBtnRule?: ControlActionBtnFunction;
     enableSelection?: boolean;
-    filter?: GetListFilter<TR>;
     formRules?: ElFormRules<string>;
     hideActionsColumn?: boolean;
     hideAddDataBtn?: boolean;
@@ -236,8 +247,14 @@ interface Props {
     rowKey?: string;
     selectable?: (row: TR, index: number) => boolean;
     selectionColumnWidth?: number;
-    showTimeRangeQuickSelector?: boolean;
+    timeRangeQuickSelectorField?: Extract<ConditionalKeys<FL, TimeRange>, string>;
     title: string;
+    toRequestFilter?: (filter: FL) => GetListFilter<TR>;
+}
+
+interface TimeRange {
+    $gte: Date;
+    $lt: Date;
 }
 
 // Define props, models and emits
@@ -256,8 +273,6 @@ const emit = defineEmits<{ (e: 'saved', row: TR | undefined): void }>();
 
 // Pages with a form pass their full form data at setup; pages without one (list/delete only) omit it.
 const formData = defineModel<FD>('formData');
-const timeRangeEndAt = defineModel<Date>('timeRangeEnd', { default: () => new EnhancedDate() });
-const timeRangeStartAt = defineModel<Date>('timeRangeStart', { default: () => new EnhancedDate() });
 
 // Constants/Refs/Variables
 const autoReloadDataCountdownDropdownBtnRef = useTemplateRef('autoReloadDataCountdownDropdownBtnRef');
@@ -265,21 +280,21 @@ const dataTablePageFormDialogRef = useTemplateRef('dataTablePageFormDialogRef');
 const elTableRef = useTemplateRef('elTableRef');
 const hasForm = formData.value !== undefined;
 const hasLoadDataFailed = ref(false);
-const isLoadingData = ref(false);
 const mainContainerRef = useTemplateRef('mainContainerRef');
 const paginationParams = ref({
     limit: props.defaultPaginationLimit,
     page: 1,
 });
 
+const pendingRequest = shallowRef<{ abortController: AbortController; filter: GetListFilter<TR> }>();
 const pageTitle = pageHeadTabsController.registerCurrentPageHeadTab(props.title);
 const selectedRows = ref<TR[]>([]);
+const draftFilter = ref(cloneDeep(props.defaultFilter ?? {})) as Ref<FL>;
 // What the list shows: paging, reloads and actions on the whole list use the last searched filter, not unsubmitted form values.
-const appliedFilter = shallowRef(cloneDeep(props.filter));
+const appliedFilter = shallowRef(createRequestFilter());
 const sortQueryParam = ref(toSortQueryParam(props.defaultSort));
 const tableData = ref<TR[]>([]);
 const totalTableDataCount = ref(0);
-let loadDataAbortController: AbortController | undefined;
 
 // Computed properties
 // Built-in buttons; kept apart from `can`, which only reflects permissions.
@@ -288,6 +303,10 @@ const actionVisibility = computed(() => ({
     delete: can('delete') && !props.hideDeleteBtn,
     edit: hasForm && can('update') && !props.hideEditBtn,
 }));
+
+const draftTimeRange = computed(() => props.timeRangeQuickSelectorField
+    ? draftFilter.value[props.timeRangeQuickSelectorField] as TimeRange
+    : undefined);
 
 // Functions
 const clearSelection = () => elTableRef.value?.clearSelection();
@@ -298,7 +317,7 @@ const confirmDelete = createElMessageBoxConfirmHandler<TR>({
     message: props.confirmDeleteMessage || defaultConfirmDeleteMessage,
     onSuccess: async () => {
         ElNotification.success('刪除成功');
-        await loadData();
+        await reload();
     },
 });
 
@@ -310,6 +329,10 @@ function can(action: string) {
 
 function closeDialog() {
     dataTablePageFormDialogRef.value?.close();
+}
+
+function createRequestFilter(): GetListFilter<TR> {
+    return cloneDeep(props.toRequestFilter ? props.toRequestFilter(draftFilter.value) : draftFilter.value);
 }
 
 function defaultConfirmDeleteMessage(row: TR) {
@@ -327,11 +350,14 @@ function defaultConfirmDeleteMessage(row: TR) {
  * Loads the current page; a newer call cancels the pending one, so the latest filter/sort/page always wins.
  * The filter becomes the applied one only once its rows are shown: a failed load keeps the previous rows.
  */
-async function fetchList(filter: typeof appliedFilter.value) {
+async function fetchList(filter: GetListFilter<TR>) {
     if (!can('list')) return;
-    loadDataAbortController?.abort();
-    const abortController = loadDataAbortController = new AbortController();
-    isLoadingData.value = true;
+    pendingRequest.value?.abortController.abort();
+    const request = pendingRequest.value = {
+        abortController: new AbortController(),
+        filter,
+    };
+
     autoReloadDataCountdownDropdownBtnRef.value?.stop();
     const response = await props.crudApi.getList(
         {
@@ -339,12 +365,11 @@ async function fetchList(filter: typeof appliedFilter.value) {
             filter,
             sort: sortQueryParam.value,
         },
-        { signal: abortController.signal },
+        { signal: request.abortController.signal },
     );
 
-    if (abortController !== loadDataAbortController) return;
-    loadDataAbortController = undefined;
-    isLoadingData.value = false;
+    if (request !== pendingRequest.value) return;
+    pendingRequest.value = undefined;
     hasLoadDataFailed.value = !response.data.success;
     if (response.data.data) {
         appliedFilter.value = filter;
@@ -355,26 +380,27 @@ async function fetchList(filter: typeof appliedFilter.value) {
     autoReloadDataCountdownDropdownBtnRef.value?.start();
 }
 
-async function loadData() {
-    await fetchList(appliedFilter.value);
-}
-
 async function onFormSaved(row: TR | undefined) {
     emit('saved', row);
-    await loadData();
+    await reload();
 }
 
 async function onSortChange(data: OnSortChangeData) {
     sortQueryParam.value = toSortQueryParam(data);
-    await loadData();
+    await reload();
 }
 
 async function openDialog(payload?: Parameters<NonNullable<typeof dataTablePageFormDialogRef.value>['open']>[0]) {
     await dataTablePageFormDialogRef.value?.open(payload);
 }
 
-async function search() {
-    await fetchList(cloneDeep(props.filter));
+async function reload() {
+    await fetchList(pendingRequest.value?.filter ?? appliedFilter.value);
+}
+
+async function search(changes?: Partial<FL>) {
+    Object.assign(draftFilter.value, changes);
+    await fetchList(createRequestFilter());
 }
 
 function toSortQueryParam(sort?: Except<OnSortChangeData, 'column'>) {
@@ -384,23 +410,23 @@ function toSortQueryParam(sort?: Except<OnSortChangeData, 'column'>) {
 }
 
 // Hooks
-onBeforeUnmount(() => loadDataAbortController?.abort());
-onMounted(loadData);
+onBeforeUnmount(() => pendingRequest.value?.abortController.abort());
+onMounted(reload);
 usePreserveScroll(mainContainerRef);
 
 // Watchers
 // Kept-alive pages only load on mount, so a page opened without the list permission loads once it is granted.
-watch(() => can('list'), async (nv) => await (nv && loadData()));
+watch(() => can('list'), async (nv) => await (nv && reload()));
 watch(() => props.title, (nv) => pageTitle.value = nv);
 
 // Exposes
 defineExpose({
-    appliedFilter: computed(() => appliedFilter.value),
+    appliedFilter: computed<GetListFilter<TR>>(() => appliedFilter.value),
     can,
     clearSelection,
     closeDialog,
-    loadData,
     openDialog,
+    reload,
     search,
     selectedRows: readonly(selectedRows),
 });
