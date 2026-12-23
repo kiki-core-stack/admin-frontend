@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@element-plus/nuxt": "^1.2.1",
-    "@kcs-project/pack": "github:kiki-core-stack/pack#c49386140c715c04a8683a84e2592f67845d5d0d",
+    "@kcs-project/pack": "github:kiki-core-stack/pack#95df87e1c132fad49e9d70559603181cc590677a",
     "@kikiutils/nuxt": "^18.0.3",
     "@kikiutils/shared": "^25.2.0",
     "@nuxt/icon": "2.6.5",
@@ -54,7 +54,7 @@
     "dotenv-cli": "^11.1.0",
     "eslint": "^10.17.0",
     "knip": "^6.57.0",
-    "sass-embedded": "^2.2.0",
+    "sass-embedded": "^2.3.0",
     "stylelint": "^18.2.0",
     "tailwindcss": "^4.3.5",
     "type-fest": "^6.0.3",
