@@ -14,12 +14,12 @@
     "typecheck": "dotenv -v SKIP_ENV_VALIDATION=true -- nuxt typecheck"
   },
   "dependencies": {
-    "@kikiutils/nuxt": "^18.0.2",
-    "@kikiutils/shared": "^25.1.0",
+    "@kikiutils/nuxt": "^19.0.0",
+    "@kikiutils/shared": "^26.0.0",
     "@nuxt/icon": "2.6.5",
     "@nuxt/image": "^2.2.1",
     "@nuxtjs/i18n": "^10.8.0",
-    "@nuxtjs/seo": "^6.2.0",
+    "@nuxtjs/seo": "^6.2.1",
     "@vite-pwa/nuxt": "2.0.5",
     "date-fns": "^4.4.0",
     "nuxt": "^4.7.1",
@@ -27,18 +27,18 @@
   },
   "devDependencies": {
     "@antfu/eslint-config": "^10.0.0",
-    "@kikiutils/eslint-config": "^12.4.0",
-    "@kikiutils/stylelint-config": "^0.7.0",
+    "@kikiutils/eslint-config": "^12.6.0",
+    "@kikiutils/stylelint-config": "^1.0.0",
     "@unocss/nuxt": "^66.14.0",
     "@vite-pwa/workbox-swkit": "^8.0.15",
     "dotenv-cli": "^11.1.0",
     "eslint": "^10.17.0",
-    "knip": "^6.56.0",
-    "sass-embedded": "^1.109.0",
+    "knip": "^6.57.0",
+    "sass-embedded": "^2.3.0",
     "stylelint": "^18.2.0",
     "tailwindcss": "^4.3.5",
     "unocss": "^66.14.0",
     "unplugin-fonts": "^2.1.0",
-    "vue-tsc": "^3.4.1"
+    "vue-tsc": "^3.4.4"
   }
 }
