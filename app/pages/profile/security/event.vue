@@ -42,8 +42,6 @@
 </template>
 
 <script lang="ts" setup>
-import {
-} from '@kcs-project/pack/constants/auth';
 import type { AuthEventType } from '@kcs-project/pack/constants/auth';
 import type { AuthEventData } from '@kcs-project/pack/types/data/auth';
 

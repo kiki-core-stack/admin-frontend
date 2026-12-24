@@ -200,8 +200,6 @@
 </template>
 
 <script lang="ts" setup>
-import {
-} from '@kcs-project/pack/constants/auth';
 import type {
     AuthEventData,
     AuthSecurityOverviewData,

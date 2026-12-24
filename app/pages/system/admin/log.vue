@@ -44,10 +44,6 @@
                 label="IP"
                 prop="ip"
             />
-            <el-table-column
-                label="指紋"
-                prop="fingerprint"
-            />
         </template>
     </data-table-page>
 </template>
