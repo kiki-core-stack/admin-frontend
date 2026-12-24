@@ -7,6 +7,7 @@
     <el-form-item
         label="閒置逾時（分鐘）"
         :prop="`${propPrefix}.session.idleTimeoutSeconds`"
+        :rules="[createElFormItemRuleWithDefaults('請輸入閒置逾時', { type: 'integer' })]"
     >
         <el-filtered-input-number
             v-model="idleTimeoutMinutes"
@@ -18,6 +19,7 @@
     <el-form-item
         label="登入有效期限（分鐘）"
         :prop="`${propPrefix}.session.absoluteTimeoutSeconds`"
+        :rules="[createElFormItemRuleWithDefaults('請輸入登入有效期限', { type: 'integer' })]"
     >
         <el-filtered-input-number
             v-model="absoluteTimeoutMinutes"
@@ -53,7 +55,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { PlatformAuthConfig } from '@kcs-project/pack/types/platform';
+import type { PlatformAuthConfigFormData } from '@/types/data/platform';
 
 interface Props {
     /**
@@ -64,19 +66,23 @@ interface Props {
 
 // Define props, models and emits
 defineProps<Props>();
-const auth = defineModel<PlatformAuthConfig>({ required: true });
+const auth = defineModel<PlatformAuthConfigFormData>({ required: true });
 
 // Constants/Refs/Variables
 const maxTimeoutMinutes = 525600;
 
-// Computed properties
-const absoluteTimeoutMinutes = computed({
-    get: () => Math.round(auth.value.session.absoluteTimeoutSeconds / 60),
-    set: (minutes) => auth.value.session.absoluteTimeoutSeconds = (minutes ?? 5) * 60,
-});
+// Functions
+function createMinutesModel(field: keyof PlatformAuthConfigFormData['session']) {
+    return computed({
+        get: () => {
+            const seconds = auth.value.session[field];
+            return seconds === null ? null : Math.round(seconds / 60);
+        },
+        set: (minutes: null | number) => auth.value.session[field] = minutes === null ? null : minutes * 60,
+    });
+}
 
-const idleTimeoutMinutes = computed({
-    get: () => Math.round(auth.value.session.idleTimeoutSeconds / 60),
-    set: (minutes) => auth.value.session.idleTimeoutSeconds = (minutes ?? 1) * 60,
-});
+// Computed properties
+const absoluteTimeoutMinutes = createMinutesModel('absoluteTimeoutSeconds');
+const idleTimeoutMinutes = createMinutesModel('idleTimeoutSeconds');
 </script>

@@ -38,9 +38,11 @@ import {
 } from '@kcs-project/pack/constants/platform';
 import type { PlatformConfigData } from '@kcs-project/pack/types/data/platform';
 
+import type { PlatformConfigFormData } from '@/types/data/platform';
+
 // Constants/Refs/Variables
 const { t } = useI18n();
-const formData = ref<CrudFormData<PlatformConfigData>>({
+const formData = ref<PlatformConfigFormData>({
     config: cloneDeep(defaultPlatformConfigs[PlatformScope.System]),
     scope: PlatformScope.System,
 });

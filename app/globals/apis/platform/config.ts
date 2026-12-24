@@ -1,6 +1,8 @@
 import type { PlatformConfigData } from '@kcs-project/pack/types/data/platform';
 
-export class PlatformConfigApi extends BaseCrudApi<PlatformConfigData, CrudFormData<PlatformConfigData>> {
+import type { PlatformConfigFormData } from '@/types/data/platform';
+
+export class PlatformConfigApi extends BaseCrudApi<PlatformConfigData, PlatformConfigFormData> {
     constructor() {
         super('/api/admin/platform/config');
     }
