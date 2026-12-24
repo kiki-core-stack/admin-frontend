@@ -299,8 +299,8 @@ const pendingRequest = shallowRef<{ abortController: AbortController; filter: Ge
 const pageTitle = pageHeadTabsController.registerCurrentPageHeadTab(props.title);
 const selectedRows = ref<TR[]>([]);
 const draftFilter = ref(cloneDeep(props.defaultFilter ?? {})) as Ref<EditableListFilter<FL>>;
-// What the list shows: paging, reloads and actions on the whole list use the last searched filter, not unsubmitted form values.
-const appliedFilter = shallowRef(createRequestFilter());
+// What the list shows, so unset until a load succeeds: paging, reloads and actions on the whole list use the last searched filter, not unsubmitted form values.
+const appliedFilter = shallowRef<GetListFilter<TR>>();
 const sortQueryParam = ref(toSortQueryParam(props.defaultSort));
 const tableData = ref<TR[]>([]);
 const totalTableDataCount = ref(0);
@@ -404,7 +404,7 @@ async function openDialog(payload?: Parameters<NonNullable<typeof dataTablePageF
 }
 
 async function reload() {
-    await fetchList(pendingRequest.value?.filter ?? appliedFilter.value);
+    await fetchList(pendingRequest.value?.filter ?? appliedFilter.value ?? createRequestFilter());
 }
 
 async function search(changes?: Partial<EditableListFilter<FL>>) {
@@ -430,7 +430,7 @@ watch(() => props.title, (nv) => pageTitle.value = nv);
 
 // Exposes
 defineExpose({
-    appliedFilter: computed<GetListFilter<TR>>(() => appliedFilter.value),
+    appliedFilter: computed<GetListFilter<TR> | undefined>(() => appliedFilter.value),
     can,
     clearSelection,
     closeDialog,
