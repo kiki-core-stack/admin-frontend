@@ -8,7 +8,7 @@ export default {
   'admin.account': "管理員帳號",
   'admin.account.create': "建立",
   'admin.account.list': "查看列表",
-  'admin.account.manageSecurity': "查看安全性紀錄、管理登入裝置與雙重驗證",
+  'admin.account.manageSecurity': "查看安全性紀錄、重設密碼、管理登入裝置與雙重驗證",
   'admin.account.toggle': "啟用／停用",
   'admin.account.update': "更新",
   'admin.log': "管理員日誌",
