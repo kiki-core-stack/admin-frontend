@@ -67,6 +67,7 @@
 </template>
 
 <script lang="ts" setup>
+import type { CollapseModelValue } from 'element-plus';
 import { objectEntries } from 'ts-extras';
 
 import {
@@ -107,7 +108,7 @@ for (const [key, requiredKeys] of objectEntries(adminPermissionRequirementMap)) 
     });
 }
 
-const expandedSectionGroups = ref<string[]>([]);
+const expandedSectionGroups = ref<CollapseModelValue>([]);
 const searchText = ref('');
 
 // Computed properties

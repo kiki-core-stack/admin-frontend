@@ -1,13 +1,19 @@
 import type { SmsProviderData } from '@kcs-project/pack/types/data/sms';
 import type {
-    SetFieldType,
+    Merge,
     SetOptional,
     UnknownRecord,
 } from 'type-fest';
 
 export type SmsProviderFormData = SetOptional<
     CrudFormData<
-        SetFieldType<SmsProviderData, 'config', UnknownRecord>,
+        Merge<
+            SmsProviderData,
+            {
+                config: UnknownRecord;
+                priority: null | number;
+            }
+        >,
         'balance' | 'cacheKey'
     >,
     'code'

@@ -69,9 +69,10 @@
                 prop="ipEntries"
             >
                 <el-input-tag
-                    v-model="formData.ipEntries"
                     placeholder="輸入 IPv4、IPv6 或 CIDR 網段後按 Enter"
+                    :model-value="formData.ipEntries"
                     clearable
+                    @update:model-value="(value) => formData.ipEntries = value ?? []"
                 />
             </el-form-item>
             <el-form-input

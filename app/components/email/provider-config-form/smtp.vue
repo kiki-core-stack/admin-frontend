@@ -48,14 +48,19 @@
 <script lang="ts" setup>
 import type { EmailProviderCode } from '@kcs-project/pack/constants/email';
 import type { EmailProviderConfigInputByCode } from '@kcs-project/pack/types/email';
-import type { UnknownRecord } from 'type-fest';
+import type {
+    SetFieldType,
+    UnknownRecord,
+} from 'type-fest';
+
+type SmtpConfigFormData = Required<SetFieldType<EmailProviderConfigInputByCode[EmailProviderCode.Smtp], 'port', null | number>>;
 
 // Define props, models and emits
 const props = defineProps<{ modelValue: UnknownRecord }>();
-const emit = defineEmits<{ (e: 'update:modelValue', config: EmailProviderConfigInputByCode[EmailProviderCode.Smtp]): void }>();
+const emit = defineEmits<{ (e: 'update:modelValue', config: SmtpConfigFormData): void }>();
 
 // Constants/Refs/Variables
-const config = useConfigFormModel<EmailProviderConfigInputByCode[EmailProviderCode.Smtp]>(
+const config = useConfigFormModel<SmtpConfigFormData>(
     props,
     emit,
     {

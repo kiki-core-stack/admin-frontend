@@ -23,7 +23,7 @@ export type AuthFactorProofData =
       password: string;
   };
 
-export interface AuthChangePasswordFormData extends AuthChangePasswordData {
+export interface AuthChangePasswordFormData extends Required<AuthChangePasswordData> {
     confirmPassword: string;
 }
 

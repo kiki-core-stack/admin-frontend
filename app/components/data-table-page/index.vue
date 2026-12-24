@@ -147,14 +147,15 @@
                 <data-table-page-form-dialog
                     v-if="formData"
                     ref="dataTablePageFormDialogRef"
-                    v-model:form-data="formData"
                     :before-open="beforeDialogOpen"
                     :can-create="can('create')"
                     :can-update="can('update')"
                     :crud-api="crudApi"
+                    :form-data="formData"
                     :resource-name="resourceName"
                     :rules="formRules"
                     @saved="onFormSaved"
+                    @update:form-data="(value) => emit('update:formData', value)"
                 >
                     <template #default="{ editingRow }">
                         <slot
@@ -189,7 +190,10 @@ import type {
 } from 'type-fest';
 
 import type { AdminPermissionGroup } from '@/generated/admin/permission';
-import type { GetListFilter } from '@/types/get-list-query';
+import type {
+    EditableListFilter,
+    GetListFilter,
+} from '@/types/get-list-query';
 
 type ControlActionBtnFunction = (row: TR) => boolean | undefined;
 
@@ -222,6 +226,11 @@ interface Props {
     disableRowDeleteBtnRule?: ControlActionBtnFunction;
     disableRowEditBtnRule?: ControlActionBtnFunction;
     enableSelection?: boolean;
+
+    /**
+     * Pages with a form pass their full form data at setup; pages without one (list/delete only) omit it.
+     */
+    formData?: FD;
     formRules?: ElFormRules<string>;
     hideActionsColumn?: boolean;
     hideAddDataBtn?: boolean;
@@ -249,7 +258,7 @@ interface Props {
     selectionColumnWidth?: number;
     timeRangeQuickSelectorField?: Extract<ConditionalKeys<FL, TimeRange>, string>;
     title: string;
-    toRequestFilter?: (filter: FL) => GetListFilter<TR>;
+    toRequestFilter?: (filter: EditableListFilter<FL>) => GetListFilter<TR>;
 }
 
 interface TimeRange {
@@ -269,16 +278,16 @@ const props = withDefaults(
     },
 );
 
-const emit = defineEmits<{ (e: 'saved', row: TR | undefined): void }>();
-
-// Pages with a form pass their full form data at setup; pages without one (list/delete only) omit it.
-const formData = defineModel<FD>('formData');
+const emit = defineEmits<{
+    (e: 'saved', row: TR | undefined): void;
+    (e: 'update:formData', formData: FD): void;
+}>();
 
 // Constants/Refs/Variables
 const autoReloadDataCountdownDropdownBtnRef = useTemplateRef('autoReloadDataCountdownDropdownBtnRef');
 const dataTablePageFormDialogRef = useTemplateRef('dataTablePageFormDialogRef');
 const elTableRef = useTemplateRef('elTableRef');
-const hasForm = formData.value !== undefined;
+const hasForm = props.formData !== undefined;
 const hasLoadDataFailed = ref(false);
 const mainContainerRef = useTemplateRef('mainContainerRef');
 const paginationParams = ref({
@@ -289,7 +298,7 @@ const paginationParams = ref({
 const pendingRequest = shallowRef<{ abortController: AbortController; filter: GetListFilter<TR> }>();
 const pageTitle = pageHeadTabsController.registerCurrentPageHeadTab(props.title);
 const selectedRows = ref<TR[]>([]);
-const draftFilter = ref(cloneDeep(props.defaultFilter ?? {})) as Ref<FL>;
+const draftFilter = ref(cloneDeep(props.defaultFilter ?? {})) as Ref<EditableListFilter<FL>>;
 // What the list shows: paging, reloads and actions on the whole list use the last searched filter, not unsubmitted form values.
 const appliedFilter = shallowRef(createRequestFilter());
 const sortQueryParam = ref(toSortQueryParam(props.defaultSort));
@@ -332,7 +341,7 @@ function closeDialog() {
 }
 
 function createRequestFilter(): GetListFilter<TR> {
-    return cloneDeep(props.toRequestFilter ? props.toRequestFilter(draftFilter.value) : draftFilter.value);
+    return cloneDeep(props.toRequestFilter ? props.toRequestFilter(draftFilter.value) : draftFilter.value as GetListFilter<TR>);
 }
 
 function defaultConfirmDeleteMessage(row: TR) {
@@ -398,7 +407,7 @@ async function reload() {
     await fetchList(pendingRequest.value?.filter ?? appliedFilter.value);
 }
 
-async function search(changes?: Partial<FL>) {
+async function search(changes?: Partial<EditableListFilter<FL>>) {
     Object.assign(draftFilter.value, changes);
     await fetchList(createRequestFilter());
 }

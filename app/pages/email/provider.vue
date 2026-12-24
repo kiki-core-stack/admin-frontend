@@ -12,9 +12,10 @@
         admin-audit-columns
     >
         <template #filter="{ filter }">
-            <el-form-item label="僅顯示已啟用">
-                <el-switch v-model="filter.enabled" />
-            </el-form-item>
+            <el-form-switch
+                v-model="filter.enabled"
+                label="僅顯示已啟用"
+            />
         </template>
         <template #table>
             <el-table-column
@@ -124,5 +125,6 @@ const formRules: ElFormRules<EmailProviderFormData> = {
         ),
     ],
     name: [createElFormItemRuleWithDefaults('請輸入名稱')],
+    priority: [createElFormItemRuleWithDefaults('請輸入優先度', { type: 'integer' })],
 };
 </script>

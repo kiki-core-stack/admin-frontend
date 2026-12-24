@@ -1,10 +1,11 @@
 <template>
     <el-input-number
-        v-model="modelValue"
+        :model-value="modelValue"
         @beforeinput="filterInput"
+        @update:model-value="(value) => modelValue = value ?? null"
     >
         <template
-            v-if="clearable && modelValue !== null && modelValue !== undefined"
+            v-if="clearable && modelValue !== null"
             #suffix
         >
             <nuxt-icon
@@ -20,7 +21,8 @@
 <script lang="ts" setup>
 // Define props, models and emits
 defineProps<{ clearable?: boolean }>();
-const modelValue = defineModel<null | number>();
+// Emits null while the input is empty, even without `clearable`; a required field needs a form rule.
+const modelValue = defineModel<null | number>({ required: true });
 
 // Constants/Refs/Variables
 const attrs = useAttrs();

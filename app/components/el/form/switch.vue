@@ -4,8 +4,9 @@
             <slot name="label" />
         </template>
         <el-switch
-            v-model="modelValue"
             :disabled="disabled"
+            :model-value="modelValue"
+            @update:model-value="(value) => modelValue = value as boolean"
         />
     </el-form-item>
 </template>

@@ -207,6 +207,7 @@ import type {
     AuthSecurityOverviewData,
     AuthSessionData,
 } from '@kcs-project/pack/types/data/auth';
+import type { TabPaneName } from 'element-plus';
 
 import { PrincipalSecurityApi } from '@/libs/auth/principal-security';
 import { parseUserAgentToDeviceInfo } from '@/libs/user-agent';
@@ -239,7 +240,7 @@ const emit = defineEmits<{
 
 // Constants/Refs/Variables
 const { t } = useI18n();
-const activeTab = ref<'events' | 'sessions'>('sessions');
+const activeTab = ref<TabPaneName>('sessions');
 const events = ref<AuthEventData[]>([]);
 const eventsCount = ref(0);
 const eventsPage = ref(1);

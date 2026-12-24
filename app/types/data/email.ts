@@ -1,13 +1,19 @@
 import type { EmailProviderData } from '@kcs-project/pack/types/data/email';
 import type {
-    SetFieldType,
+    Merge,
     SetOptional,
     UnknownRecord,
 } from 'type-fest';
 
 export type EmailProviderFormData = SetOptional<
     CrudFormData<
-        SetFieldType<EmailProviderData, 'config', UnknownRecord>,
+        Merge<
+            EmailProviderData,
+            {
+                config: UnknownRecord;
+                priority: null | number;
+            }
+        >,
         'cacheKey'
     >,
     'code'

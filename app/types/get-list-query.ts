@@ -1,3 +1,13 @@
+/**
+ * Widens a page's default filter to what form inputs emit: `satisfies` keeps its values as `true` or `EnhancedDate`,
+ * but inputs emit any boolean and plain dates.
+ */
+export type EditableListFilter<T> = T extends boolean
+    ? boolean
+    : T extends Date
+        ? Date
+        : T extends readonly unknown[] ? T : { [K in keyof T]: EditableListFilter<T[K]> };
+
 export type GetListFilter<T> = {
     $and?: Array<GetListFilter<T>>;
     $or?: Array<GetListFilter<T>>;

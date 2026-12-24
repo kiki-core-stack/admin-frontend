@@ -50,7 +50,7 @@ interface Props {
 
 // Define props, models and emits
 defineProps<Props>();
-const modelValue = defineModel<string>();
+const modelValue = defineModel<string>({ required: true });
 
 // Constants/Refs/Variables
 const elInputRef = useTemplateRef('elInputRef');
