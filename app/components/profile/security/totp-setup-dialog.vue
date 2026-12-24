@@ -82,7 +82,7 @@ import { useQRCode } from '@vueuse/integrations/useQRCode';
 const emit = defineEmits<{ (e: 'confirmed', recoveryCodes?: string[]): void }>();
 
 // Constants/Refs/Variables
-const { copied, copy } = useClipboard({ legacy: true });
+const copied = refAutoReset(false, 1000);
 const formData = ref({ code: '' });
 const formRef = useTemplateRef('formRef');
 const formRules: ElFormRules<{ code: string }> = {
@@ -134,6 +134,11 @@ async function confirm() {
         close();
         emit('confirmed', response.data.data?.recoveryCodes);
     });
+}
+
+async function copy(text: string) {
+    copied.value = await copyTextToClipboard(text);
+    if (!copied.value) ElNotification.error('複製失敗，請手動選取複製');
 }
 
 async function open() {

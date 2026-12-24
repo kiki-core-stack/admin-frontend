@@ -31,7 +31,7 @@
         </div>
         <template #footer>
             <div class="flex-middle gap-btns flex-wrap">
-                <el-button @click="copy(recoveryCodes.join('\n'))">
+                <el-button @click="copy">
                     {{ copied ? '已複製' : '複製' }}
                 </el-button>
                 <el-button @click="download">
@@ -53,13 +53,18 @@
 defineEmits<{ (e: 'closed'): void }>();
 
 // Constants/Refs/Variables
-const { copied, copy } = useClipboard({ legacy: true });
+const copied = refAutoReset(false, 1000);
 const isVisible = ref(false);
 const recoveryCodes = ref<string[]>([]);
 
 // Functions
 function close() {
     isVisible.value = false;
+}
+
+async function copy() {
+    copied.value = await copyTextToClipboard(recoveryCodes.value.join('\n'));
+    if (!copied.value) ElNotification.error('複製失敗，請手動選取複製');
 }
 
 function download() {

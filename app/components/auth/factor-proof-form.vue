@@ -58,7 +58,7 @@
                         {{ sentCodeMessage }}
                     </span>
                     <el-button
-                        :disabled="codeResendCooldown.isPending.value"
+                        :disabled="isCodeResendOnCooldown"
                         :loading="isSendingCode"
                         @click="sendVerificationCode"
                     >
@@ -142,7 +142,6 @@ const props = defineProps<Props>();
 
 // Constants/Refs/Variables
 const { t } = useI18n();
-const codeResendCooldown = useTimeoutFn(() => {}, 60000, { immediate: false });
 const formData = ref({
     code: '',
     password: '',
@@ -150,6 +149,7 @@ const formData = ref({
 
 const formRef = useTemplateRef('formRef');
 const inputRef = useTemplateRef('inputRef');
+const isCodeResendOnCooldown = refAutoReset(false, 60000);
 const isSendingCode = ref(false);
 const isSubmitting = ref(false);
 const selectedFactor = ref<AuthFactor>();
@@ -182,7 +182,7 @@ async function sendVerificationCode() {
     isSendingCode.value = false;
     if (!response.data.success) return;
     sentCode.value = response.data.data ?? {};
-    codeResendCooldown.start();
+    isCodeResendOnCooldown.value = true;
     inputRef.value?.focus();
 }
 
