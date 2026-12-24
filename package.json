@@ -21,7 +21,6 @@
     "@nuxtjs/i18n": "^10.8.0",
     "@nuxtjs/seo": "^6.2.1",
     "@vite-pwa/nuxt": "2.0.5",
-    "date-fns": "^4.4.0",
     "nuxt": "^4.7.1",
     "nuxt-security": "^2.7.0"
   },
