@@ -363,9 +363,10 @@ async function loadData() {
 async function loadEvents() {
     const principalId = principal.value?.id;
     if (!principalId) return;
+    const page = eventsPage.value;
     isLoadingEvents.value = true;
-    const response = await securityApi.value.getEvents(eventsPage.value, eventsPageSize);
-    if (principalId !== principal.value?.id) return;
+    const response = await securityApi.value.getEvents(page, eventsPageSize);
+    if (principalId !== principal.value?.id || page !== eventsPage.value) return;
     isLoadingEvents.value = false;
     if (!response.data.data) return;
     events.value = response.data.data.list;
