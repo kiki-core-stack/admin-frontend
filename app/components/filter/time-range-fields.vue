@@ -19,6 +19,19 @@
 
 <script lang="ts" setup>
 // Define props, models and emits
-const endAt = defineModel<Date>('end', { required: true });
-const startAt = defineModel<Date>('start', { required: true });
+const endAt = defineModel<Date, string, Date, Date | null>(
+    'end',
+    {
+        required: true,
+        set: (value) => value ?? endAt.value,
+    },
+);
+
+const startAt = defineModel<Date, string, Date, Date | null>(
+    'start',
+    {
+        required: true,
+        set: (value) => value ?? startAt.value,
+    },
+);
 </script>
