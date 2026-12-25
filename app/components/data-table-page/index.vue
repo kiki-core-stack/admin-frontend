@@ -297,12 +297,12 @@ const paginationParams = ref({
 
 const pendingRequest = shallowRef<{ abortController: AbortController; filter: GetListFilter<TR> }>();
 const pageTitle = pageHeadTabsController.registerCurrentPageHeadTab(props.title);
-const selectedRows = ref<TR[]>([]);
+const selectedRows = shallowRef<TR[]>([]);
 const draftFilter = ref(cloneDeep(props.defaultFilter ?? {})) as Ref<EditableListFilter<FL>>;
 // What the list shows, so unset until a load succeeds: paging, reloads and actions on the whole list use the last searched filter, not unsubmitted form values.
 const appliedFilter = shallowRef<GetListFilter<TR>>();
 const sortQueryParam = ref(toSortQueryParam(props.defaultSort));
-const tableData = ref<TR[]>([]);
+const tableData = shallowRef<TR[]>([]);
 const totalTableDataCount = ref(0);
 
 // Computed properties
@@ -324,8 +324,10 @@ const confirmDelete = createElMessageBoxConfirmHandler<TR>({
     confirm: async (row) => (await props.crudApi.delete(row.id)).data.success,
     loadingText: '刪除中...',
     message: props.confirmDeleteMessage || defaultConfirmDeleteMessage,
-    onSuccess: async () => {
+    onSuccess: async (row) => {
         ElNotification.success('刪除成功');
+        // `reserve-selection` keeps rows that leave the list selected.
+        elTableRef.value?.toggleRowSelection(row, false);
         await reload();
     },
 });

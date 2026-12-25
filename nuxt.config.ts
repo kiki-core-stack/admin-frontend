@@ -59,6 +59,7 @@ export default defineNuxtConfig({
                 '@kcs-project/pack/constants/ws.io-event-names',
                 '@kcs-project/pack/libs/permission',
                 '@kcs-project/pack/libs/ws.io',
+                '@kikiutils/shared/clipboard',
                 '@kikiutils/shared/datetime',
                 '@kikiutils/shared/element-plus',
                 '@kikiutils/shared/enum',
