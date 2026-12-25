@@ -55,7 +55,9 @@ RUN \
 ## Copy and configure the entrypoint
 COPY --chmod=700 --chown=10001:nogroup ./docker-entrypoint.sh ./
 USER 10001
-ENTRYPOINT ["tini", "--"]
+# Nitro 2's cluster primary waits for its workers but does not forward the signal to them, so tini signals the whole group.
+# TODO: drop `-g` with Nitro 3, which forwards it (nitrojs/nitro#4724).
+ENTRYPOINT ["tini", "-g", "--"]
 CMD ["./docker-entrypoint.sh"]
 
 ## Configure remaining runtime defaults
