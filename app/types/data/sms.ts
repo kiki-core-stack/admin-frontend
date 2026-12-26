@@ -1,13 +1,13 @@
 import type { SmsProviderData } from '@kcs-project/pack/types/data/sms';
 import type {
-    Merge,
+    OverrideProperties,
     SetOptional,
     UnknownRecord,
 } from 'type-fest';
 
 export type SmsProviderFormData = SetOptional<
     CrudFormData<
-        Merge<
+        OverrideProperties<
             SmsProviderData,
             {
                 config: UnknownRecord;
